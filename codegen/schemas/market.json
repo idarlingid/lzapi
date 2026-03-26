@@ -1,0 +1,1282 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Lolzteam Market API",
+    "version": "1.0.0",
+    "description": "Market API for lzt.market"
+  },
+  "servers": [
+    { "url": "https://prod-api.lzt.market", "description": "Primary" },
+    { "url": "https://api.lzt.market", "description": "Alias" }
+  ],
+  "security": [{ "bearerAuth": [] }],
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer"
+      }
+    }
+  },
+  "paths": {
+    "/": {
+      "get": {
+        "operationId": "getLatestItems",
+        "tags": ["categorySearch"],
+        "summary": "List latest accounts across all categories",
+        "parameters": [
+          { "name": "page", "in": "query", "schema": { "type": "integer" } },
+          { "name": "pmin", "in": "query", "schema": { "type": "number" } },
+          { "name": "pmax", "in": "query", "schema": { "type": "number" } },
+          { "name": "title", "in": "query", "schema": { "type": "string" } },
+          { "name": "order_by", "in": "query", "schema": { "type": "string", "enum": ["price_to_up", "price_to_down", "pdate_to_down", "pdate_to_up"] } },
+          { "name": "tags", "in": "query", "schema": { "type": "string" } },
+          { "name": "origin", "in": "query", "schema": { "type": "string" } },
+          { "name": "not_origin", "in": "query", "schema": { "type": "string" } },
+          { "name": "user_id", "in": "query", "schema": { "type": "integer" } },
+          { "name": "currency", "in": "query", "schema": { "type": "string" } },
+          { "name": "locale", "in": "query", "schema": { "type": "string" } }
+        ],
+        "responses": { "200": { "description": "Items list" } }
+      }
+    },
+    "/steam": {
+      "get": {
+        "operationId": "getSteamItems",
+        "tags": ["categorySearch"],
+        "summary": "Steam accounts",
+        "parameters": [
+          { "name": "page", "in": "query", "schema": { "type": "integer" } },
+          { "name": "pmin", "in": "query", "schema": { "type": "number" } },
+          { "name": "pmax", "in": "query", "schema": { "type": "number" } },
+          { "name": "title", "in": "query", "schema": { "type": "string" } },
+          { "name": "order_by", "in": "query", "schema": { "type": "string" } },
+          { "name": "tags", "in": "query", "schema": { "type": "string" } },
+          { "name": "origin", "in": "query", "schema": { "type": "string" } },
+          { "name": "not_origin", "in": "query", "schema": { "type": "string" } },
+          { "name": "user_id", "in": "query", "schema": { "type": "integer" } },
+          { "name": "currency", "in": "query", "schema": { "type": "string" } },
+          { "name": "locale", "in": "query", "schema": { "type": "string" } },
+          { "name": "game", "in": "query", "schema": { "type": "string" } },
+          { "name": "mafile", "in": "query", "schema": { "type": "string" } },
+          { "name": "rt", "in": "query", "schema": { "type": "string" } },
+          { "name": "email_type", "in": "query", "schema": { "type": "string" } },
+          { "name": "hours_played", "in": "query", "schema": { "type": "integer" } },
+          { "name": "hours_played_max", "in": "query", "schema": { "type": "integer" } },
+          { "name": "vac", "in": "query", "schema": { "type": "string" } },
+          { "name": "ban", "in": "query", "schema": { "type": "string" } },
+          { "name": "limit", "in": "query", "schema": { "type": "integer" } },
+          { "name": "level_min", "in": "query", "schema": { "type": "integer" } },
+          { "name": "level_max", "in": "query", "schema": { "type": "integer" } },
+          { "name": "reg_date_min", "in": "query", "schema": { "type": "string" } },
+          { "name": "reg_date_max", "in": "query", "schema": { "type": "string" } },
+          { "name": "friends_min", "in": "query", "schema": { "type": "integer" } },
+          { "name": "friends_max", "in": "query", "schema": { "type": "integer" } },
+          { "name": "balance_min", "in": "query", "schema": { "type": "number" } },
+          { "name": "balance_max", "in": "query", "schema": { "type": "number" } }
+        ],
+        "responses": { "200": { "description": "Steam items" } }
+      }
+    },
+    "/fortnite": {
+      "get": {
+        "operationId": "getFortniteItems",
+        "tags": ["categorySearch"],
+        "summary": "Fortnite accounts",
+        "parameters": [
+          { "name": "page", "in": "query", "schema": { "type": "integer" } },
+          { "name": "pmin", "in": "query", "schema": { "type": "number" } },
+          { "name": "pmax", "in": "query", "schema": { "type": "number" } },
+          { "name": "title", "in": "query", "schema": { "type": "string" } },
+          { "name": "order_by", "in": "query", "schema": { "type": "string" } },
+          { "name": "origin", "in": "query", "schema": { "type": "string" } },
+          { "name": "not_origin", "in": "query", "schema": { "type": "string" } },
+          { "name": "user_id", "in": "query", "schema": { "type": "integer" } },
+          { "name": "currency", "in": "query", "schema": { "type": "string" } },
+          { "name": "locale", "in": "query", "schema": { "type": "string" } }
+        ],
+        "responses": { "200": { "description": "Fortnite items" } }
+      }
+    },
+    "/riot": {
+      "get": {
+        "operationId": "getRiotItems",
+        "tags": ["categorySearch"],
+        "summary": "Riot Games accounts",
+        "parameters": [
+          { "name": "page", "in": "query", "schema": { "type": "integer" } },
+          { "name": "pmin", "in": "query", "schema": { "type": "number" } },
+          { "name": "pmax", "in": "query", "schema": { "type": "number" } },
+          { "name": "title", "in": "query", "schema": { "type": "string" } },
+          { "name": "order_by", "in": "query", "schema": { "type": "string" } },
+          { "name": "origin", "in": "query", "schema": { "type": "string" } },
+          { "name": "not_origin", "in": "query", "schema": { "type": "string" } },
+          { "name": "user_id", "in": "query", "schema": { "type": "integer" } },
+          { "name": "currency", "in": "query", "schema": { "type": "string" } },
+          { "name": "locale", "in": "query", "schema": { "type": "string" } }
+        ],
+        "responses": { "200": { "description": "Riot items" } }
+      }
+    },
+    "/mihoyo": {
+      "get": {
+        "operationId": "getMihoyoItems",
+        "tags": ["categorySearch"],
+        "summary": "miHoYo accounts",
+        "parameters": [
+          { "name": "page", "in": "query", "schema": { "type": "integer" } },
+          { "name": "pmin", "in": "query", "schema": { "type": "number" } },
+          { "name": "pmax", "in": "query", "schema": { "type": "number" } },
+          { "name": "title", "in": "query", "schema": { "type": "string" } },
+          { "name": "order_by", "in": "query", "schema": { "type": "string" } },
+          { "name": "origin", "in": "query", "schema": { "type": "string" } },
+          { "name": "user_id", "in": "query", "schema": { "type": "integer" } },
+          { "name": "currency", "in": "query", "schema": { "type": "string" } },
+          { "name": "locale", "in": "query", "schema": { "type": "string" } }
+        ],
+        "responses": { "200": { "description": "miHoYo items" } }
+      }
+    },
+    "/supercell": {
+      "get": {
+        "operationId": "getSupercellItems",
+        "tags": ["categorySearch"],
+        "summary": "Supercell accounts",
+        "parameters": [
+          { "name": "page", "in": "query", "schema": { "type": "integer" } },
+          { "name": "pmin", "in": "query", "schema": { "type": "number" } },
+          { "name": "pmax", "in": "query", "schema": { "type": "number" } },
+          { "name": "title", "in": "query", "schema": { "type": "string" } },
+          { "name": "order_by", "in": "query", "schema": { "type": "string" } },
+          { "name": "origin", "in": "query", "schema": { "type": "string" } },
+          { "name": "user_id", "in": "query", "schema": { "type": "integer" } },
+          { "name": "currency", "in": "query", "schema": { "type": "string" } },
+          { "name": "locale", "in": "query", "schema": { "type": "string" } }
+        ],
+        "responses": { "200": { "description": "Supercell items" } }
+      }
+    },
+    "/battlenet": {
+      "get": {
+        "operationId": "getBattlenetItems",
+        "tags": ["categorySearch"],
+        "summary": "Battle.net accounts",
+        "parameters": [
+          { "name": "page", "in": "query", "schema": { "type": "integer" } },
+          { "name": "pmin", "in": "query", "schema": { "type": "number" } },
+          { "name": "pmax", "in": "query", "schema": { "type": "number" } },
+          { "name": "title", "in": "query", "schema": { "type": "string" } },
+          { "name": "order_by", "in": "query", "schema": { "type": "string" } },
+          { "name": "origin", "in": "query", "schema": { "type": "string" } },
+          { "name": "user_id", "in": "query", "schema": { "type": "integer" } },
+          { "name": "currency", "in": "query", "schema": { "type": "string" } },
+          { "name": "locale", "in": "query", "schema": { "type": "string" } }
+        ],
+        "responses": { "200": { "description": "Battle.net items" } }
+      }
+    },
+    "/uplay": {
+      "get": {
+        "operationId": "getUplayItems",
+        "tags": ["categorySearch"],
+        "summary": "Ubisoft/Uplay accounts",
+        "parameters": [
+          { "name": "page", "in": "query", "schema": { "type": "integer" } },
+          { "name": "pmin", "in": "query", "schema": { "type": "number" } },
+          { "name": "pmax", "in": "query", "schema": { "type": "number" } },
+          { "name": "title", "in": "query", "schema": { "type": "string" } },
+          { "name": "order_by", "in": "query", "schema": { "type": "string" } },
+          { "name": "origin", "in": "query", "schema": { "type": "string" } },
+          { "name": "user_id", "in": "query", "schema": { "type": "integer" } },
+          { "name": "currency", "in": "query", "schema": { "type": "string" } },
+          { "name": "locale", "in": "query", "schema": { "type": "string" } }
+        ],
+        "responses": { "200": { "description": "Uplay items" } }
+      }
+    },
+    "/socialclub": {
+      "get": {
+        "operationId": "getSocialclubItems",
+        "tags": ["categorySearch"],
+        "summary": "Rockstar Social Club accounts",
+        "parameters": [
+          { "name": "page", "in": "query", "schema": { "type": "integer" } },
+          { "name": "pmin", "in": "query", "schema": { "type": "number" } },
+          { "name": "pmax", "in": "query", "schema": { "type": "number" } },
+          { "name": "title", "in": "query", "schema": { "type": "string" } },
+          { "name": "order_by", "in": "query", "schema": { "type": "string" } },
+          { "name": "origin", "in": "query", "schema": { "type": "string" } },
+          { "name": "user_id", "in": "query", "schema": { "type": "integer" } },
+          { "name": "currency", "in": "query", "schema": { "type": "string" } },
+          { "name": "locale", "in": "query", "schema": { "type": "string" } }
+        ],
+        "responses": { "200": { "description": "Social Club items" } }
+      }
+    },
+    "/instagram": {
+      "get": {
+        "operationId": "getInstagramItems",
+        "tags": ["categorySearch"],
+        "summary": "Instagram accounts",
+        "parameters": [
+          { "name": "page", "in": "query", "schema": { "type": "integer" } },
+          { "name": "pmin", "in": "query", "schema": { "type": "number" } },
+          { "name": "pmax", "in": "query", "schema": { "type": "number" } },
+          { "name": "title", "in": "query", "schema": { "type": "string" } },
+          { "name": "order_by", "in": "query", "schema": { "type": "string" } },
+          { "name": "origin", "in": "query", "schema": { "type": "string" } },
+          { "name": "user_id", "in": "query", "schema": { "type": "integer" } },
+          { "name": "currency", "in": "query", "schema": { "type": "string" } },
+          { "name": "locale", "in": "query", "schema": { "type": "string" } }
+        ],
+        "responses": { "200": { "description": "Instagram items" } }
+      }
+    },
+    "/tiktok": {
+      "get": {
+        "operationId": "getTiktokItems",
+        "tags": ["categorySearch"],
+        "summary": "TikTok accounts",
+        "parameters": [
+          { "name": "page", "in": "query", "schema": { "type": "integer" } },
+          { "name": "pmin", "in": "query", "schema": { "type": "number" } },
+          { "name": "pmax", "in": "query", "schema": { "type": "number" } },
+          { "name": "title", "in": "query", "schema": { "type": "string" } },
+          { "name": "order_by", "in": "query", "schema": { "type": "string" } },
+          { "name": "origin", "in": "query", "schema": { "type": "string" } },
+          { "name": "user_id", "in": "query", "schema": { "type": "integer" } },
+          { "name": "currency", "in": "query", "schema": { "type": "string" } },
+          { "name": "locale", "in": "query", "schema": { "type": "string" } }
+        ],
+        "responses": { "200": { "description": "TikTok items" } }
+      }
+    },
+    "/chatgpt": {
+      "get": {
+        "operationId": "getChatgptItems",
+        "tags": ["categorySearch"],
+        "summary": "ChatGPT accounts",
+        "parameters": [
+          { "name": "page", "in": "query", "schema": { "type": "integer" } },
+          { "name": "pmin", "in": "query", "schema": { "type": "number" } },
+          { "name": "pmax", "in": "query", "schema": { "type": "number" } },
+          { "name": "title", "in": "query", "schema": { "type": "string" } },
+          { "name": "order_by", "in": "query", "schema": { "type": "string" } },
+          { "name": "origin", "in": "query", "schema": { "type": "string" } },
+          { "name": "user_id", "in": "query", "schema": { "type": "integer" } },
+          { "name": "currency", "in": "query", "schema": { "type": "string" } },
+          { "name": "locale", "in": "query", "schema": { "type": "string" } }
+        ],
+        "responses": { "200": { "description": "ChatGPT items" } }
+      }
+    },
+    "/vpn": {
+      "get": {
+        "operationId": "getVpnItems",
+        "tags": ["categorySearch"],
+        "summary": "VPN subscriptions",
+        "parameters": [
+          { "name": "page", "in": "query", "schema": { "type": "integer" } },
+          { "name": "pmin", "in": "query", "schema": { "type": "number" } },
+          { "name": "pmax", "in": "query", "schema": { "type": "number" } },
+          { "name": "title", "in": "query", "schema": { "type": "string" } },
+          { "name": "order_by", "in": "query", "schema": { "type": "string" } },
+          { "name": "origin", "in": "query", "schema": { "type": "string" } },
+          { "name": "user_id", "in": "query", "schema": { "type": "integer" } },
+          { "name": "currency", "in": "query", "schema": { "type": "string" } },
+          { "name": "locale", "in": "query", "schema": { "type": "string" } }
+        ],
+        "responses": { "200": { "description": "VPN items" } }
+      }
+    },
+    "/wot-blitz": {
+      "get": {
+        "operationId": "getWotBlitzItems",
+        "tags": ["categorySearch"],
+        "summary": "World of Tanks Blitz accounts",
+        "parameters": [
+          { "name": "page", "in": "query", "schema": { "type": "integer" } },
+          { "name": "pmin", "in": "query", "schema": { "type": "number" } },
+          { "name": "pmax", "in": "query", "schema": { "type": "number" } },
+          { "name": "title", "in": "query", "schema": { "type": "string" } },
+          { "name": "order_by", "in": "query", "schema": { "type": "string" } },
+          { "name": "origin", "in": "query", "schema": { "type": "string" } },
+          { "name": "user_id", "in": "query", "schema": { "type": "integer" } },
+          { "name": "currency", "in": "query", "schema": { "type": "string" } },
+          { "name": "locale", "in": "query", "schema": { "type": "string" } }
+        ],
+        "responses": { "200": { "description": "WoT Blitz items" } }
+      }
+    },
+    "/gifts": {
+      "get": {
+        "operationId": "getGiftsItems",
+        "tags": ["categorySearch"],
+        "summary": "Game gift codes",
+        "parameters": [
+          { "name": "page", "in": "query", "schema": { "type": "integer" } },
+          { "name": "pmin", "in": "query", "schema": { "type": "number" } },
+          { "name": "pmax", "in": "query", "schema": { "type": "number" } },
+          { "name": "title", "in": "query", "schema": { "type": "string" } },
+          { "name": "order_by", "in": "query", "schema": { "type": "string" } },
+          { "name": "origin", "in": "query", "schema": { "type": "string" } },
+          { "name": "user_id", "in": "query", "schema": { "type": "integer" } },
+          { "name": "currency", "in": "query", "schema": { "type": "string" } },
+          { "name": "locale", "in": "query", "schema": { "type": "string" } }
+        ],
+        "responses": { "200": { "description": "Gift items" } }
+      }
+    },
+    "/discord": {
+      "get": {
+        "operationId": "getDiscordItems",
+        "tags": ["categorySearch"],
+        "summary": "Discord accounts",
+        "parameters": [
+          { "name": "page", "in": "query", "schema": { "type": "integer" } },
+          { "name": "pmin", "in": "query", "schema": { "type": "number" } },
+          { "name": "pmax", "in": "query", "schema": { "type": "number" } },
+          { "name": "title", "in": "query", "schema": { "type": "string" } },
+          { "name": "order_by", "in": "query", "schema": { "type": "string" } },
+          { "name": "origin", "in": "query", "schema": { "type": "string" } },
+          { "name": "user_id", "in": "query", "schema": { "type": "integer" } },
+          { "name": "currency", "in": "query", "schema": { "type": "string" } },
+          { "name": "locale", "in": "query", "schema": { "type": "string" } }
+        ],
+        "responses": { "200": { "description": "Discord items" } }
+      }
+    },
+    "/telegram": {
+      "get": {
+        "operationId": "getTelegramItems",
+        "tags": ["categorySearch"],
+        "summary": "Telegram accounts",
+        "parameters": [
+          { "name": "page", "in": "query", "schema": { "type": "integer" } },
+          { "name": "pmin", "in": "query", "schema": { "type": "number" } },
+          { "name": "pmax", "in": "query", "schema": { "type": "number" } },
+          { "name": "title", "in": "query", "schema": { "type": "string" } },
+          { "name": "order_by", "in": "query", "schema": { "type": "string" } },
+          { "name": "origin", "in": "query", "schema": { "type": "string" } },
+          { "name": "user_id", "in": "query", "schema": { "type": "integer" } },
+          { "name": "currency", "in": "query", "schema": { "type": "string" } },
+          { "name": "locale", "in": "query", "schema": { "type": "string" } }
+        ],
+        "responses": { "200": { "description": "Telegram items" } }
+      }
+    },
+    "/epicgames": {
+      "get": {
+        "operationId": "getEpicgamesItems",
+        "tags": ["categorySearch"],
+        "summary": "Epic Games accounts",
+        "parameters": [
+          { "name": "page", "in": "query", "schema": { "type": "integer" } },
+          { "name": "pmin", "in": "query", "schema": { "type": "number" } },
+          { "name": "pmax", "in": "query", "schema": { "type": "number" } },
+          { "name": "title", "in": "query", "schema": { "type": "string" } },
+          { "name": "order_by", "in": "query", "schema": { "type": "string" } },
+          { "name": "origin", "in": "query", "schema": { "type": "string" } },
+          { "name": "user_id", "in": "query", "schema": { "type": "integer" } },
+          { "name": "currency", "in": "query", "schema": { "type": "string" } },
+          { "name": "locale", "in": "query", "schema": { "type": "string" } }
+        ],
+        "responses": { "200": { "description": "Epic Games items" } }
+      }
+    },
+    "/escapefromtarkov": {
+      "get": {
+        "operationId": "getEftItems",
+        "tags": ["categorySearch"],
+        "summary": "Escape from Tarkov accounts",
+        "parameters": [
+          { "name": "page", "in": "query", "schema": { "type": "integer" } },
+          { "name": "pmin", "in": "query", "schema": { "type": "number" } },
+          { "name": "pmax", "in": "query", "schema": { "type": "number" } },
+          { "name": "title", "in": "query", "schema": { "type": "string" } },
+          { "name": "order_by", "in": "query", "schema": { "type": "string" } },
+          { "name": "origin", "in": "query", "schema": { "type": "string" } },
+          { "name": "user_id", "in": "query", "schema": { "type": "integer" } },
+          { "name": "currency", "in": "query", "schema": { "type": "string" } },
+          { "name": "locale", "in": "query", "schema": { "type": "string" } }
+        ],
+        "responses": { "200": { "description": "EFT items" } }
+      }
+    },
+    "/roblox": {
+      "get": {
+        "operationId": "getRobloxItems",
+        "tags": ["categorySearch"],
+        "summary": "Roblox accounts",
+        "parameters": [
+          { "name": "page", "in": "query", "schema": { "type": "integer" } },
+          { "name": "pmin", "in": "query", "schema": { "type": "number" } },
+          { "name": "pmax", "in": "query", "schema": { "type": "number" } },
+          { "name": "title", "in": "query", "schema": { "type": "string" } },
+          { "name": "order_by", "in": "query", "schema": { "type": "string" } },
+          { "name": "origin", "in": "query", "schema": { "type": "string" } },
+          { "name": "user_id", "in": "query", "schema": { "type": "integer" } },
+          { "name": "currency", "in": "query", "schema": { "type": "string" } },
+          { "name": "locale", "in": "query", "schema": { "type": "string" } }
+        ],
+        "responses": { "200": { "description": "Roblox items" } }
+      }
+    },
+    "/warface": {
+      "get": {
+        "operationId": "getWarfaceItems",
+        "tags": ["categorySearch"],
+        "summary": "Warface accounts",
+        "parameters": [
+          { "name": "page", "in": "query", "schema": { "type": "integer" } },
+          { "name": "pmin", "in": "query", "schema": { "type": "number" } },
+          { "name": "pmax", "in": "query", "schema": { "type": "number" } },
+          { "name": "title", "in": "query", "schema": { "type": "string" } },
+          { "name": "order_by", "in": "query", "schema": { "type": "string" } },
+          { "name": "origin", "in": "query", "schema": { "type": "string" } },
+          { "name": "user_id", "in": "query", "schema": { "type": "integer" } },
+          { "name": "currency", "in": "query", "schema": { "type": "string" } },
+          { "name": "locale", "in": "query", "schema": { "type": "string" } }
+        ],
+        "responses": { "200": { "description": "Warface items" } }
+      }
+    },
+    "/minecraft": {
+      "get": {
+        "operationId": "getMinecraftItems",
+        "tags": ["categorySearch"],
+        "summary": "Minecraft accounts",
+        "parameters": [
+          { "name": "page", "in": "query", "schema": { "type": "integer" } },
+          { "name": "pmin", "in": "query", "schema": { "type": "number" } },
+          { "name": "pmax", "in": "query", "schema": { "type": "number" } },
+          { "name": "title", "in": "query", "schema": { "type": "string" } },
+          { "name": "order_by", "in": "query", "schema": { "type": "string" } },
+          { "name": "origin", "in": "query", "schema": { "type": "string" } },
+          { "name": "user_id", "in": "query", "schema": { "type": "integer" } },
+          { "name": "currency", "in": "query", "schema": { "type": "string" } },
+          { "name": "locale", "in": "query", "schema": { "type": "string" } }
+        ],
+        "responses": { "200": { "description": "Minecraft items" } }
+      }
+    },
+    "/ea": {
+      "get": {
+        "operationId": "getEaItems",
+        "tags": ["categorySearch"],
+        "summary": "EA/Origin accounts",
+        "parameters": [
+          { "name": "page", "in": "query", "schema": { "type": "integer" } },
+          { "name": "pmin", "in": "query", "schema": { "type": "number" } },
+          { "name": "pmax", "in": "query", "schema": { "type": "number" } },
+          { "name": "title", "in": "query", "schema": { "type": "string" } },
+          { "name": "order_by", "in": "query", "schema": { "type": "string" } },
+          { "name": "origin", "in": "query", "schema": { "type": "string" } },
+          { "name": "user_id", "in": "query", "schema": { "type": "integer" } },
+          { "name": "currency", "in": "query", "schema": { "type": "string" } },
+          { "name": "locale", "in": "query", "schema": { "type": "string" } }
+        ],
+        "responses": { "200": { "description": "EA items" } }
+      }
+    },
+    "/{categoryName}/games": {
+      "get": {
+        "operationId": "getCategoryGames",
+        "tags": ["categorySearch"],
+        "summary": "Games in a category",
+        "parameters": [
+          { "name": "categoryName", "in": "path", "required": true, "schema": { "type": "string" } }
+        ],
+        "responses": { "200": { "description": "Games" } }
+      }
+    },
+    "/{categoryName}/params": {
+      "get": {
+        "operationId": "getCategoryParams",
+        "tags": ["categorySearch"],
+        "summary": "Search parameters for category",
+        "parameters": [
+          { "name": "categoryName", "in": "path", "required": true, "schema": { "type": "string" } }
+        ],
+        "responses": { "200": { "description": "Parameters" } }
+      }
+    },
+    "/user/items": {
+      "get": {
+        "operationId": "getMyItems",
+        "tags": ["userItems"],
+        "summary": "Current user's listed items",
+        "parameters": [
+          { "name": "page", "in": "query", "schema": { "type": "integer" } },
+          { "name": "category_id", "in": "query", "schema": { "type": "integer" } },
+          { "name": "pmin", "in": "query", "schema": { "type": "number" } },
+          { "name": "pmax", "in": "query", "schema": { "type": "number" } },
+          { "name": "title", "in": "query", "schema": { "type": "string" } },
+          { "name": "order_by", "in": "query", "schema": { "type": "string" } },
+          { "name": "status", "in": "query", "schema": { "type": "string" } }
+        ],
+        "responses": { "200": { "description": "Items" } }
+      }
+    },
+    "/user/{user_id}/items": {
+      "get": {
+        "operationId": "getUserItems",
+        "tags": ["userItems"],
+        "summary": "User's listed items",
+        "parameters": [
+          { "name": "user_id", "in": "path", "required": true, "schema": { "type": "integer" } },
+          { "name": "page", "in": "query", "schema": { "type": "integer" } },
+          { "name": "category_id", "in": "query", "schema": { "type": "integer" } },
+          { "name": "pmin", "in": "query", "schema": { "type": "number" } },
+          { "name": "pmax", "in": "query", "schema": { "type": "number" } },
+          { "name": "title", "in": "query", "schema": { "type": "string" } },
+          { "name": "order_by", "in": "query", "schema": { "type": "string" } },
+          { "name": "status", "in": "query", "schema": { "type": "string" } }
+        ],
+        "responses": { "200": { "description": "Items" } }
+      }
+    },
+    "/user/{user_id}/orders": {
+      "get": {
+        "operationId": "getUserOrders",
+        "tags": ["userItems"],
+        "summary": "User's purchased items",
+        "parameters": [
+          { "name": "user_id", "in": "path", "required": true, "schema": { "type": "integer" } },
+          { "name": "page", "in": "query", "schema": { "type": "integer" } },
+          { "name": "category_id", "in": "query", "schema": { "type": "integer" } },
+          { "name": "pmin", "in": "query", "schema": { "type": "number" } },
+          { "name": "pmax", "in": "query", "schema": { "type": "number" } },
+          { "name": "title", "in": "query", "schema": { "type": "string" } },
+          { "name": "order_by", "in": "query", "schema": { "type": "string" } }
+        ],
+        "responses": { "200": { "description": "Orders" } }
+      }
+    },
+    "/user/item-states": {
+      "get": {
+        "operationId": "getItemStates",
+        "tags": ["userItems"],
+        "summary": "Item state counts",
+        "parameters": [],
+        "responses": { "200": { "description": "States" } }
+      }
+    },
+    "/fave": {
+      "get": {
+        "operationId": "getFavoriteItems",
+        "tags": ["userItems"],
+        "summary": "Favorited items",
+        "parameters": [
+          { "name": "page", "in": "query", "schema": { "type": "integer" } },
+          { "name": "status", "in": "query", "schema": { "type": "string" } }
+        ],
+        "responses": { "200": { "description": "Favorites" } }
+      }
+    },
+    "/viewed": {
+      "get": {
+        "operationId": "getViewedItems",
+        "tags": ["userItems"],
+        "summary": "Recently viewed items",
+        "parameters": [
+          { "name": "page", "in": "query", "schema": { "type": "integer" } },
+          { "name": "status", "in": "query", "schema": { "type": "string" } }
+        ],
+        "responses": { "200": { "description": "Viewed" } }
+      }
+    },
+    "/{item_id}": {
+      "get": {
+        "operationId": "getItem",
+        "tags": ["items"],
+        "summary": "Get item details",
+        "parameters": [
+          { "name": "item_id", "in": "path", "required": true, "schema": { "type": "integer" } }
+        ],
+        "responses": { "200": { "description": "Item" } }
+      },
+      "delete": {
+        "operationId": "deleteItem",
+        "tags": ["items"],
+        "summary": "Delete item",
+        "parameters": [
+          { "name": "item_id", "in": "path", "required": true, "schema": { "type": "integer" } },
+          { "name": "reason", "in": "query", "schema": { "type": "string" } }
+        ],
+        "responses": { "200": { "description": "Success" } }
+      }
+    },
+    "/{item_id}/edit": {
+      "put": {
+        "operationId": "editItem",
+        "tags": ["items"],
+        "summary": "Edit item listing",
+        "parameters": [
+          { "name": "item_id", "in": "path", "required": true, "schema": { "type": "integer" } },
+          { "name": "price", "in": "query", "schema": { "type": "number" } },
+          { "name": "currency", "in": "query", "schema": { "type": "string" } },
+          { "name": "item_origin", "in": "query", "schema": { "type": "string" } },
+          { "name": "title", "in": "query", "schema": { "type": "string" } },
+          { "name": "title_en", "in": "query", "schema": { "type": "string" } },
+          { "name": "description", "in": "query", "schema": { "type": "string" } },
+          { "name": "information", "in": "query", "schema": { "type": "string" } },
+          { "name": "has_email_login_data", "in": "query", "schema": { "type": "integer" } },
+          { "name": "email_login_data", "in": "query", "schema": { "type": "string" } },
+          { "name": "email_type", "in": "query", "schema": { "type": "string" } },
+          { "name": "allow_ask_discount", "in": "query", "schema": { "type": "integer" } },
+          { "name": "allow_auto_delivery", "in": "query", "schema": { "type": "integer" } }
+        ],
+        "responses": { "200": { "description": "Updated item" } }
+      }
+    },
+    "/{item_id}/bump": {
+      "post": {
+        "operationId": "bumpItem",
+        "tags": ["items"],
+        "summary": "Bump item visibility",
+        "parameters": [
+          { "name": "item_id", "in": "path", "required": true, "schema": { "type": "integer" } }
+        ],
+        "responses": { "200": { "description": "Success" } }
+      }
+    },
+    "/{item_id}/auto-bump": {
+      "post": {
+        "operationId": "enableAutoBump",
+        "tags": ["items"],
+        "summary": "Enable auto-bump",
+        "parameters": [
+          { "name": "item_id", "in": "path", "required": true, "schema": { "type": "integer" } }
+        ],
+        "responses": { "200": { "description": "Success" } }
+      },
+      "delete": {
+        "operationId": "disableAutoBump",
+        "tags": ["items"],
+        "summary": "Disable auto-bump",
+        "parameters": [
+          { "name": "item_id", "in": "path", "required": true, "schema": { "type": "integer" } }
+        ],
+        "responses": { "200": { "description": "Success" } }
+      }
+    },
+    "/{item_id}/note-save": {
+      "post": {
+        "operationId": "saveItemNote",
+        "tags": ["items"],
+        "summary": "Save seller note",
+        "parameters": [
+          { "name": "item_id", "in": "path", "required": true, "schema": { "type": "integer" } },
+          { "name": "note", "in": "query", "schema": { "type": "string" } }
+        ],
+        "responses": { "200": { "description": "Success" } }
+      }
+    },
+    "/{item_id}/image": {
+      "get": {
+        "operationId": "getItemImage",
+        "tags": ["items"],
+        "summary": "Get item image",
+        "parameters": [
+          { "name": "item_id", "in": "path", "required": true, "schema": { "type": "integer" } }
+        ],
+        "responses": { "200": { "description": "Image" } }
+      }
+    },
+    "/{item_id}/star": {
+      "post": {
+        "operationId": "favoriteItem",
+        "tags": ["items"],
+        "summary": "Favorite item",
+        "parameters": [
+          { "name": "item_id", "in": "path", "required": true, "schema": { "type": "integer" } }
+        ],
+        "responses": { "200": { "description": "Success" } }
+      },
+      "delete": {
+        "operationId": "unfavoriteItem",
+        "tags": ["items"],
+        "summary": "Unfavorite item",
+        "parameters": [
+          { "name": "item_id", "in": "path", "required": true, "schema": { "type": "integer" } }
+        ],
+        "responses": { "200": { "description": "Success" } }
+      }
+    },
+    "/{item_id}/stick": {
+      "post": {
+        "operationId": "stickItem",
+        "tags": ["items"],
+        "summary": "Pin item",
+        "parameters": [
+          { "name": "item_id", "in": "path", "required": true, "schema": { "type": "integer" } }
+        ],
+        "responses": { "200": { "description": "Success" } }
+      },
+      "delete": {
+        "operationId": "unstickItem",
+        "tags": ["items"],
+        "summary": "Unpin item",
+        "parameters": [
+          { "name": "item_id", "in": "path", "required": true, "schema": { "type": "integer" } }
+        ],
+        "responses": { "200": { "description": "Success" } }
+      }
+    },
+    "/{item_id}/tag": {
+      "post": {
+        "operationId": "addItemTag",
+        "tags": ["items"],
+        "summary": "Add tag",
+        "parameters": [
+          { "name": "item_id", "in": "path", "required": true, "schema": { "type": "integer" } },
+          { "name": "tag_id", "in": "query", "required": true, "schema": { "type": "integer" } }
+        ],
+        "responses": { "200": { "description": "Success" } }
+      },
+      "delete": {
+        "operationId": "removeItemTag",
+        "tags": ["items"],
+        "summary": "Remove tag",
+        "parameters": [
+          { "name": "item_id", "in": "path", "required": true, "schema": { "type": "integer" } },
+          { "name": "tag_id", "in": "query", "required": true, "schema": { "type": "integer" } }
+        ],
+        "responses": { "200": { "description": "Success" } }
+      }
+    },
+    "/{item_id}/change-owner": {
+      "post": {
+        "operationId": "changeItemOwner",
+        "tags": ["items"],
+        "summary": "Transfer ownership",
+        "parameters": [
+          { "name": "item_id", "in": "path", "required": true, "schema": { "type": "integer" } },
+          { "name": "username", "in": "query", "required": true, "schema": { "type": "string" } },
+          { "name": "secret_answer", "in": "query", "required": true, "schema": { "type": "string" } }
+        ],
+        "responses": { "200": { "description": "Success" } }
+      }
+    },
+    "/{item_id}/change-password": {
+      "post": {
+        "operationId": "changeItemPassword",
+        "tags": ["items"],
+        "summary": "Change account password",
+        "parameters": [
+          { "name": "item_id", "in": "path", "required": true, "schema": { "type": "integer" } },
+          { "name": "_cancel", "in": "query", "schema": { "type": "integer" } }
+        ],
+        "responses": { "200": { "description": "Success" } }
+      }
+    },
+    "/{item_id}/refuse-guarantee": {
+      "post": {
+        "operationId": "refuseGuarantee",
+        "tags": ["items"],
+        "summary": "Refuse guarantee",
+        "parameters": [
+          { "name": "item_id", "in": "path", "required": true, "schema": { "type": "integer" } }
+        ],
+        "responses": { "200": { "description": "Success" } }
+      }
+    },
+    "/{item_id}/decline-video-recording": {
+      "post": {
+        "operationId": "declineVideoRecording",
+        "tags": ["items"],
+        "summary": "Decline video recording",
+        "parameters": [
+          { "name": "item_id", "in": "path", "required": true, "schema": { "type": "integer" } }
+        ],
+        "responses": { "200": { "description": "Success" } }
+      }
+    },
+    "/{item_id}/ai-price": {
+      "get": {
+        "operationId": "getAiPrice",
+        "tags": ["items"],
+        "summary": "Get AI pricing suggestion",
+        "parameters": [
+          { "name": "item_id", "in": "path", "required": true, "schema": { "type": "integer" } }
+        ],
+        "responses": { "200": { "description": "AI price" } }
+      }
+    },
+    "/{item_id}/steam-preview": {
+      "get": {
+        "operationId": "getSteamPreview",
+        "tags": ["steam"],
+        "summary": "Steam account preview",
+        "parameters": [
+          { "name": "item_id", "in": "path", "required": true, "schema": { "type": "integer" } }
+        ],
+        "responses": { "200": { "description": "Steam preview" } }
+      }
+    },
+    "/{item_id}/inventory-value": {
+      "get": {
+        "operationId": "getInventoryValue",
+        "tags": ["steam"],
+        "summary": "Steam inventory value",
+        "parameters": [
+          { "name": "item_id", "in": "path", "required": true, "schema": { "type": "integer" } },
+          { "name": "app_id", "in": "query", "schema": { "type": "integer" } }
+        ],
+        "responses": { "200": { "description": "Value" } }
+      }
+    },
+    "/{item_id}/mafile": {
+      "get": {
+        "operationId": "getMafile",
+        "tags": ["steam"],
+        "summary": "Get Steam mafile",
+        "parameters": [
+          { "name": "item_id", "in": "path", "required": true, "schema": { "type": "integer" } }
+        ],
+        "responses": { "200": { "description": "Mafile" } }
+      },
+      "post": {
+        "operationId": "addMafile",
+        "tags": ["steam"],
+        "summary": "Add Steam mafile",
+        "parameters": [
+          { "name": "item_id", "in": "path", "required": true, "schema": { "type": "integer" } },
+          { "name": "mafile", "in": "query", "required": true, "schema": { "type": "string" } }
+        ],
+        "responses": { "200": { "description": "Success" } }
+      },
+      "delete": {
+        "operationId": "deleteMafile",
+        "tags": ["steam"],
+        "summary": "Remove Steam mafile",
+        "parameters": [
+          { "name": "item_id", "in": "path", "required": true, "schema": { "type": "integer" } }
+        ],
+        "responses": { "200": { "description": "Success" } }
+      }
+    },
+    "/{item_id}/confirm-sda": {
+      "post": {
+        "operationId": "confirmSda",
+        "tags": ["steam"],
+        "summary": "Confirm Steam SDA",
+        "parameters": [
+          { "name": "item_id", "in": "path", "required": true, "schema": { "type": "integer" } }
+        ],
+        "responses": { "200": { "description": "Success" } }
+      }
+    },
+    "/steam-value": {
+      "get": {
+        "operationId": "getSteamValue",
+        "tags": ["steam"],
+        "summary": "Calculate Steam value by URL",
+        "parameters": [
+          { "name": "link", "in": "query", "required": true, "schema": { "type": "string" } },
+          { "name": "app_id", "in": "query", "schema": { "type": "integer" } },
+          { "name": "currency", "in": "query", "schema": { "type": "string" } }
+        ],
+        "responses": { "200": { "description": "Value" } }
+      }
+    },
+    "/{item_id}/email-code": {
+      "get": {
+        "operationId": "getEmailCode",
+        "tags": ["email"],
+        "summary": "Get email verification code",
+        "parameters": [
+          { "name": "item_id", "in": "path", "required": true, "schema": { "type": "integer" } },
+          { "name": "email", "in": "query", "schema": { "type": "string" } }
+        ],
+        "responses": { "200": { "description": "Code" } }
+      }
+    },
+    "/{item_id}/guard-code": {
+      "get": {
+        "operationId": "getGuardCode",
+        "tags": ["email"],
+        "summary": "Get Steam Guard code",
+        "parameters": [
+          { "name": "item_id", "in": "path", "required": true, "schema": { "type": "integer" } }
+        ],
+        "responses": { "200": { "description": "Guard code" } }
+      }
+    },
+    "/{item_id}/temp-email-password": {
+      "get": {
+        "operationId": "getTempEmailPassword",
+        "tags": ["email"],
+        "summary": "Get temp email credentials",
+        "parameters": [
+          { "name": "item_id", "in": "path", "required": true, "schema": { "type": "integer" } }
+        ],
+        "responses": { "200": { "description": "Temp email" } }
+      }
+    },
+    "/letters2": {
+      "get": {
+        "operationId": "getEmailLetters",
+        "tags": ["email"],
+        "summary": "Get email letters",
+        "parameters": [
+          { "name": "email", "in": "query", "required": true, "schema": { "type": "string" } },
+          { "name": "login", "in": "query", "schema": { "type": "string" } },
+          { "name": "password", "in": "query", "schema": { "type": "string" } }
+        ],
+        "responses": { "200": { "description": "Letters" } }
+      }
+    },
+    "/{item_id}/fast-buy": {
+      "post": {
+        "operationId": "fastBuy",
+        "tags": ["purchase"],
+        "summary": "Instant purchase",
+        "parameters": [
+          { "name": "item_id", "in": "path", "required": true, "schema": { "type": "integer" } },
+          { "name": "price", "in": "query", "required": true, "schema": { "type": "number" } },
+          { "name": "buy_without_validation", "in": "query", "schema": { "type": "integer" } }
+        ],
+        "responses": { "200": { "description": "Purchase result" } }
+      }
+    },
+    "/{item_id}/reserve": {
+      "post": {
+        "operationId": "reserveItem",
+        "tags": ["purchase"],
+        "summary": "Reserve item (300s hold)",
+        "parameters": [
+          { "name": "item_id", "in": "path", "required": true, "schema": { "type": "integer" } },
+          { "name": "price", "in": "query", "required": true, "schema": { "type": "number" } }
+        ],
+        "responses": { "200": { "description": "Reserved" } }
+      }
+    },
+    "/{item_id}/cancel-reserve": {
+      "post": {
+        "operationId": "cancelReserve",
+        "tags": ["purchase"],
+        "summary": "Cancel reservation",
+        "parameters": [
+          { "name": "item_id", "in": "path", "required": true, "schema": { "type": "integer" } }
+        ],
+        "responses": { "200": { "description": "Success" } }
+      }
+    },
+    "/{item_id}/check-account": {
+      "post": {
+        "operationId": "checkAccount",
+        "tags": ["purchase"],
+        "summary": "Validate account before buy",
+        "parameters": [
+          { "name": "item_id", "in": "path", "required": true, "schema": { "type": "integer" } }
+        ],
+        "responses": { "200": { "description": "Validation result" } }
+      }
+    },
+    "/{item_id}/confirm-buy": {
+      "post": {
+        "operationId": "confirmBuy",
+        "tags": ["purchase"],
+        "summary": "Confirm purchase",
+        "parameters": [
+          { "name": "item_id", "in": "path", "required": true, "schema": { "type": "integer" } }
+        ],
+        "responses": { "200": { "description": "Confirmed" } }
+      }
+    },
+    "/cart": {
+      "get": {
+        "operationId": "getCart",
+        "tags": ["cart"],
+        "summary": "Get cart contents",
+        "parameters": [],
+        "responses": { "200": { "description": "Cart" } }
+      }
+    },
+    "/cart/add": {
+      "post": {
+        "operationId": "addToCart",
+        "tags": ["cart"],
+        "summary": "Add to cart",
+        "parameters": [
+          { "name": "item_id", "in": "query", "required": true, "schema": { "type": "integer" } }
+        ],
+        "responses": { "200": { "description": "Success" } }
+      }
+    },
+    "/cart/delete": {
+      "delete": {
+        "operationId": "removeFromCart",
+        "tags": ["cart"],
+        "summary": "Remove from cart",
+        "parameters": [
+          { "name": "item_id", "in": "query", "required": true, "schema": { "type": "integer" } }
+        ],
+        "responses": { "200": { "description": "Success" } }
+      }
+    },
+    "/item/add": {
+      "post": {
+        "operationId": "addItem",
+        "tags": ["publishing"],
+        "summary": "List new account for sale",
+        "parameters": [
+          { "name": "title", "in": "query", "required": true, "schema": { "type": "string" } },
+          { "name": "title_en", "in": "query", "schema": { "type": "string" } },
+          { "name": "price", "in": "query", "required": true, "schema": { "type": "number" } },
+          { "name": "category_id", "in": "query", "required": true, "schema": { "type": "integer" } },
+          { "name": "currency", "in": "query", "required": true, "schema": { "type": "string" } },
+          { "name": "item_origin", "in": "query", "required": true, "schema": { "type": "string" } },
+          { "name": "description", "in": "query", "schema": { "type": "string" } },
+          { "name": "information", "in": "query", "schema": { "type": "string" } },
+          { "name": "has_email_login_data", "in": "query", "schema": { "type": "integer" } },
+          { "name": "email_login_data", "in": "query", "schema": { "type": "string" } },
+          { "name": "email_type", "in": "query", "schema": { "type": "string" } },
+          { "name": "allow_ask_discount", "in": "query", "schema": { "type": "integer" } }
+        ],
+        "responses": { "200": { "description": "Added item" } }
+      }
+    },
+    "/{item_id}/goods/check": {
+      "post": {
+        "operationId": "checkGoods",
+        "tags": ["publishing"],
+        "summary": "Validate before publishing",
+        "parameters": [
+          { "name": "item_id", "in": "path", "required": true, "schema": { "type": "integer" } },
+          { "name": "login", "in": "query", "schema": { "type": "string" } },
+          { "name": "password", "in": "query", "schema": { "type": "string" } },
+          { "name": "login_password", "in": "query", "schema": { "type": "string" } },
+          { "name": "close_item", "in": "query", "schema": { "type": "integer" } }
+        ],
+        "responses": { "200": { "description": "Check result" } }
+      }
+    },
+    "/{item_id}/goods/add": {
+      "get": {
+        "operationId": "getTempEmailForItem",
+        "tags": ["publishing"],
+        "summary": "Get temp email for account",
+        "parameters": [
+          { "name": "item_id", "in": "path", "required": true, "schema": { "type": "integer" } },
+          { "name": "type", "in": "query", "schema": { "type": "string" } }
+        ],
+        "responses": { "200": { "description": "Temp email" } }
+      }
+    },
+    "/me": {
+      "get": {
+        "operationId": "getMe",
+        "tags": ["profile"],
+        "summary": "Get current profile",
+        "parameters": [],
+        "responses": { "200": { "description": "Profile" } }
+      },
+      "put": {
+        "operationId": "editMe",
+        "tags": ["profile"],
+        "summary": "Edit market settings",
+        "parameters": [
+          { "name": "disable_steam_guard", "in": "query", "schema": { "type": "integer" } },
+          { "name": "deauthorize_steam", "in": "query", "schema": { "type": "integer" } },
+          { "name": "user_allow_ask_discount", "in": "query", "schema": { "type": "integer" } },
+          { "name": "max_discount_percent", "in": "query", "schema": { "type": "integer" } }
+        ],
+        "responses": { "200": { "description": "Updated profile" } }
+      }
+    },
+    "/claims": {
+      "get": {
+        "operationId": "getClaims",
+        "tags": ["profile"],
+        "summary": "Get claims",
+        "parameters": [
+          { "name": "page", "in": "query", "schema": { "type": "integer" } }
+        ],
+        "responses": { "200": { "description": "Claims" } }
+      },
+      "post": {
+        "operationId": "createMarketClaim",
+        "tags": ["profile"],
+        "summary": "Create claim",
+        "parameters": [
+          { "name": "item_id", "in": "query", "required": true, "schema": { "type": "integer" } },
+          { "name": "comment", "in": "query", "schema": { "type": "string" } }
+        ],
+        "responses": { "200": { "description": "Claim" } }
+      }
+    },
+    "/user/{user_id}/payments": {
+      "get": {
+        "operationId": "getUserPayments",
+        "tags": ["payments"],
+        "summary": "Payment history",
+        "parameters": [
+          { "name": "user_id", "in": "path", "required": true, "schema": { "type": "integer" } },
+          { "name": "type", "in": "query", "schema": { "type": "string" } },
+          { "name": "pmin", "in": "query", "schema": { "type": "number" } },
+          { "name": "pmax", "in": "query", "schema": { "type": "number" } },
+          { "name": "receiver", "in": "query", "schema": { "type": "string" } },
+          { "name": "sender", "in": "query", "schema": { "type": "string" } },
+          { "name": "start_date", "in": "query", "schema": { "type": "string" } },
+          { "name": "end_date", "in": "query", "schema": { "type": "string" } },
+          { "name": "wallet", "in": "query", "schema": { "type": "string" } },
+          { "name": "comment", "in": "query", "schema": { "type": "string" } },
+          { "name": "is_hold", "in": "query", "schema": { "type": "integer" } },
+          { "name": "show_payments_stats", "in": "query", "schema": { "type": "integer" } }
+        ],
+        "responses": { "200": { "description": "Payments" } }
+      }
+    },
+    "/balance/transfer": {
+      "post": {
+        "operationId": "transferBalance",
+        "tags": ["payments"],
+        "summary": "Transfer money",
+        "parameters": [
+          { "name": "user_id", "in": "query", "required": true, "schema": { "type": "integer" } },
+          { "name": "username", "in": "query", "schema": { "type": "string" } },
+          { "name": "amount", "in": "query", "required": true, "schema": { "type": "number" } },
+          { "name": "currency", "in": "query", "required": true, "schema": { "type": "string" } },
+          { "name": "secret_answer", "in": "query", "required": true, "schema": { "type": "string" } },
+          { "name": "comment", "in": "query", "schema": { "type": "string" } },
+          { "name": "transfer_hold", "in": "query", "schema": { "type": "integer" } },
+          { "name": "hold_length_value", "in": "query", "schema": { "type": "integer" } },
+          { "name": "hold_length_option", "in": "query", "schema": { "type": "string" } }
+        ],
+        "responses": { "200": { "description": "Transfer result" } }
+      }
+    },
+    "/balance/exchange": {
+      "get": {
+        "operationId": "getExchangeRates",
+        "tags": ["payments"],
+        "summary": "List exchange rates",
+        "parameters": [],
+        "responses": { "200": { "description": "Rates" } }
+      },
+      "post": {
+        "operationId": "exchangeCurrency",
+        "tags": ["payments"],
+        "summary": "Exchange currency",
+        "parameters": [
+          { "name": "amount", "in": "query", "required": true, "schema": { "type": "number" } },
+          { "name": "from_currency", "in": "query", "required": true, "schema": { "type": "string" } },
+          { "name": "to_currency", "in": "query", "required": true, "schema": { "type": "string" } }
+        ],
+        "responses": { "200": { "description": "Exchange result" } }
+      }
+    },
+    "/currency": {
+      "get": {
+        "operationId": "getCurrency",
+        "tags": ["payments"],
+        "summary": "Get currency info",
+        "parameters": [],
+        "responses": { "200": { "description": "Currency" } }
+      }
+    },
+    "/invoice/list": {
+      "get": {
+        "operationId": "getInvoices",
+        "tags": ["invoices"],
+        "summary": "List invoices",
+        "parameters": [
+          { "name": "page", "in": "query", "schema": { "type": "integer" } }
+        ],
+        "responses": { "200": { "description": "Invoices" } }
+      }
+    },
+    "/invoice/create": {
+      "post": {
+        "operationId": "createInvoice",
+        "tags": ["invoices"],
+        "summary": "Create invoice",
+        "parameters": [
+          { "name": "amount", "in": "query", "required": true, "schema": { "type": "number" } },
+          { "name": "currency", "in": "query", "required": true, "schema": { "type": "string" } },
+          { "name": "user_id", "in": "query", "schema": { "type": "integer" } },
+          { "name": "username", "in": "query", "schema": { "type": "string" } },
+          { "name": "comment", "in": "query", "schema": { "type": "string" } }
+        ],
+        "responses": { "200": { "description": "Invoice" } }
+      }
+    },
+    "/invoice/{invoice_id}": {
+      "get": {
+        "operationId": "getInvoice",
+        "tags": ["invoices"],
+        "summary": "Get invoice details",
+        "parameters": [
+          { "name": "invoice_id", "in": "path", "required": true, "schema": { "type": "integer" } }
+        ],
+        "responses": { "200": { "description": "Invoice" } }
+      }
+    },
+    "/proxy": {
+      "get": {
+        "operationId": "getProxies",
+        "tags": ["infrastructure"],
+        "summary": "List proxies",
+        "parameters": [],
+        "responses": { "200": { "description": "Proxies" } }
+      },
+      "post": {
+        "operationId": "addProxy",
+        "tags": ["infrastructure"],
+        "summary": "Add proxy",
+        "parameters": [
+          { "name": "proxy_ip", "in": "query", "required": true, "schema": { "type": "string" } },
+          { "name": "proxy_port", "in": "query", "required": true, "schema": { "type": "integer" } },
+          { "name": "proxy_user", "in": "query", "schema": { "type": "string" } },
+          { "name": "proxy_pass", "in": "query", "schema": { "type": "string" } },
+          { "name": "proxy_row", "in": "query", "schema": { "type": "string" } }
+        ],
+        "responses": { "200": { "description": "Success" } }
+      },
+      "delete": {
+        "operationId": "deleteProxy",
+        "tags": ["infrastructure"],
+        "summary": "Delete proxy",
+        "parameters": [
+          { "name": "proxy_id", "in": "query", "required": true, "schema": { "type": "integer" } }
+        ],
+        "responses": { "200": { "description": "Success" } }
+      }
+    },
+    "/imap": {
+      "post": {
+        "operationId": "createImap",
+        "tags": ["infrastructure"],
+        "summary": "Create IMAP config",
+        "parameters": [
+          { "name": "email", "in": "query", "required": true, "schema": { "type": "string" } },
+          { "name": "password", "in": "query", "required": true, "schema": { "type": "string" } },
+          { "name": "imap_server", "in": "query", "required": true, "schema": { "type": "string" } },
+          { "name": "imap_port", "in": "query", "required": true, "schema": { "type": "integer" } }
+        ],
+        "responses": { "200": { "description": "Success" } }
+      },
+      "delete": {
+        "operationId": "deleteImap",
+        "tags": ["infrastructure"],
+        "summary": "Delete IMAP config",
+        "parameters": [
+          { "name": "imap_id", "in": "query", "required": true, "schema": { "type": "integer" } }
+        ],
+        "responses": { "200": { "description": "Success" } }
+      }
+    },
+    "/batch": {
+      "post": {
+        "operationId": "batchMarket",
+        "tags": ["batch"],
+        "summary": "Batch execute operations",
+        "parameters": [],
+        "responses": { "200": { "description": "Batch results" } }
+      }
+    }
+  }
+}

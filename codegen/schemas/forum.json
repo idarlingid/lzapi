@@ -1,0 +1,1654 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Lolzteam Forum API",
+    "version": "1.0.0",
+    "description": "Forum API for lolz.live / zelenka.guru"
+  },
+  "servers": [
+    { "url": "https://prod-api.lolz.live", "description": "Primary" },
+    { "url": "https://prod-api.zelenka.guru", "description": "Alias" }
+  ],
+  "security": [{ "bearerAuth": [] }],
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer"
+      }
+    }
+  },
+  "paths": {
+    "/oauth/token": {
+      "post": {
+        "operationId": "getToken",
+        "tags": ["oauth"],
+        "summary": "Obtain access token",
+        "parameters": [
+          { "name": "grant_type", "in": "query", "schema": { "type": "string" } },
+          { "name": "client_id", "in": "query", "schema": { "type": "string" } },
+          { "name": "client_secret", "in": "query", "schema": { "type": "string" } },
+          { "name": "username", "in": "query", "schema": { "type": "string" } },
+          { "name": "password", "in": "query", "schema": { "type": "string" } },
+          { "name": "code", "in": "query", "schema": { "type": "string" } },
+          { "name": "redirect_uri", "in": "query", "schema": { "type": "string" } },
+          { "name": "refresh_token", "in": "query", "schema": { "type": "string" } }
+        ],
+        "responses": { "200": { "description": "Token response" } }
+      }
+    },
+    "/css": {
+      "get": {
+        "operationId": "getCss",
+        "tags": ["assets"],
+        "summary": "Retrieve CSS rulesets",
+        "parameters": [
+          { "name": "css", "in": "query", "schema": { "type": "string" }, "description": "CSS selectors" }
+        ],
+        "responses": { "200": { "description": "CSS rulesets" } }
+      }
+    },
+    "/categories": {
+      "get": {
+        "operationId": "getCategories",
+        "tags": ["categories"],
+        "summary": "List all categories",
+        "parameters": [
+          { "name": "parent_category_id", "in": "query", "schema": { "type": "integer" } },
+          { "name": "parent_forum_id", "in": "query", "schema": { "type": "integer" } },
+          { "name": "order", "in": "query", "schema": { "type": "string" } }
+        ],
+        "responses": { "200": { "description": "Categories list" } }
+      }
+    },
+    "/categories/{category_id}": {
+      "get": {
+        "operationId": "getCategory",
+        "tags": ["categories"],
+        "summary": "Get category details",
+        "parameters": [
+          { "name": "category_id", "in": "path", "required": true, "schema": { "type": "integer" } }
+        ],
+        "responses": { "200": { "description": "Category details" } }
+      }
+    },
+    "/forums": {
+      "get": {
+        "operationId": "getForums",
+        "tags": ["forums"],
+        "summary": "List all forums",
+        "parameters": [
+          { "name": "parent_category_id", "in": "query", "schema": { "type": "integer" } },
+          { "name": "parent_forum_id", "in": "query", "schema": { "type": "integer" } },
+          { "name": "order", "in": "query", "schema": { "type": "string" } }
+        ],
+        "responses": { "200": { "description": "Forums list" } }
+      }
+    },
+    "/forums/grouped": {
+      "get": {
+        "operationId": "getForumsGrouped",
+        "tags": ["forums"],
+        "summary": "Hierarchical forum structure",
+        "parameters": [],
+        "responses": { "200": { "description": "Grouped forums" } }
+      }
+    },
+    "/forums/{forum_id}": {
+      "get": {
+        "operationId": "getForum",
+        "tags": ["forums"],
+        "summary": "Get forum details",
+        "parameters": [
+          { "name": "forum_id", "in": "path", "required": true, "schema": { "type": "integer" } }
+        ],
+        "responses": { "200": { "description": "Forum details" } }
+      }
+    },
+    "/forums/{forum_id}/followers": {
+      "get": {
+        "operationId": "getForumFollowers",
+        "tags": ["forums"],
+        "summary": "List forum followers",
+        "parameters": [
+          { "name": "forum_id", "in": "path", "required": true, "schema": { "type": "integer" } }
+        ],
+        "responses": { "200": { "description": "Forum followers" } }
+      },
+      "post": {
+        "operationId": "followForum",
+        "tags": ["forums"],
+        "summary": "Follow a forum",
+        "parameters": [
+          { "name": "forum_id", "in": "path", "required": true, "schema": { "type": "integer" } },
+          { "name": "email", "in": "query", "schema": { "type": "integer" } },
+          { "name": "alert", "in": "query", "schema": { "type": "integer" } }
+        ],
+        "responses": { "200": { "description": "Success" } }
+      },
+      "delete": {
+        "operationId": "unfollowForum",
+        "tags": ["forums"],
+        "summary": "Unfollow a forum",
+        "parameters": [
+          { "name": "forum_id", "in": "path", "required": true, "schema": { "type": "integer" } }
+        ],
+        "responses": { "200": { "description": "Success" } }
+      }
+    },
+    "/forums/followed": {
+      "get": {
+        "operationId": "getFollowedForums",
+        "tags": ["forums"],
+        "summary": "List followed forums",
+        "parameters": [
+          { "name": "total", "in": "query", "schema": { "type": "integer" } }
+        ],
+        "responses": { "200": { "description": "Followed forums" } }
+      }
+    },
+    "/forums/feed/options": {
+      "get": {
+        "operationId": "getFeedOptions",
+        "tags": ["forums"],
+        "summary": "Get feed customization options",
+        "parameters": [],
+        "responses": { "200": { "description": "Feed options" } }
+      },
+      "put": {
+        "operationId": "editFeedOptions",
+        "tags": ["forums"],
+        "summary": "Edit feed exclusions/keywords",
+        "parameters": [
+          { "name": "excluded_forum_ids", "in": "query", "schema": { "type": "string" } },
+          { "name": "excluded_tag_ids", "in": "query", "schema": { "type": "string" } },
+          { "name": "keywords", "in": "query", "schema": { "type": "string" } }
+        ],
+        "responses": { "200": { "description": "Success" } }
+      }
+    },
+    "/link-forums": {
+      "get": {
+        "operationId": "getLinkForums",
+        "tags": ["linkForums"],
+        "summary": "List link forums",
+        "parameters": [],
+        "responses": { "200": { "description": "Link forums" } }
+      }
+    },
+    "/link-forums/{link_id}": {
+      "get": {
+        "operationId": "getLinkForum",
+        "tags": ["linkForums"],
+        "summary": "Get link forum details",
+        "parameters": [
+          { "name": "link_id", "in": "path", "required": true, "schema": { "type": "integer" } }
+        ],
+        "responses": { "200": { "description": "Link forum details" } }
+      }
+    },
+    "/pages": {
+      "get": {
+        "operationId": "getPages",
+        "tags": ["pages"],
+        "summary": "List all pages",
+        "parameters": [
+          { "name": "parent_page_id", "in": "query", "schema": { "type": "integer" } },
+          { "name": "order", "in": "query", "schema": { "type": "string" } }
+        ],
+        "responses": { "200": { "description": "Pages list" } }
+      }
+    },
+    "/pages/{page_id}": {
+      "get": {
+        "operationId": "getPage",
+        "tags": ["pages"],
+        "summary": "Get page with HTML content",
+        "parameters": [
+          { "name": "page_id", "in": "path", "required": true, "schema": { "type": "integer" } }
+        ],
+        "responses": { "200": { "description": "Page details" } }
+      }
+    },
+    "/navigation": {
+      "get": {
+        "operationId": "getNavigation",
+        "tags": ["navigation"],
+        "summary": "List navigation elements",
+        "parameters": [
+          { "name": "parent", "in": "query", "schema": { "type": "integer" } }
+        ],
+        "responses": { "200": { "description": "Navigation" } }
+      }
+    },
+    "/threads": {
+      "get": {
+        "operationId": "getThreads",
+        "tags": ["threads"],
+        "summary": "List threads",
+        "parameters": [
+          { "name": "forum_id", "in": "query", "schema": { "type": "integer" } },
+          { "name": "creator_user_id", "in": "query", "schema": { "type": "integer" } },
+          { "name": "sticky", "in": "query", "schema": { "type": "integer" } },
+          { "name": "thread_prefix_id", "in": "query", "schema": { "type": "integer" } },
+          { "name": "thread_tag_id", "in": "query", "schema": { "type": "integer" } },
+          { "name": "page", "in": "query", "schema": { "type": "integer" } },
+          { "name": "limit", "in": "query", "schema": { "type": "integer" } },
+          { "name": "order", "in": "query", "schema": { "type": "string" } }
+        ],
+        "responses": { "200": { "description": "Threads list" } }
+      },
+      "post": {
+        "operationId": "createThread",
+        "tags": ["threads"],
+        "summary": "Create new thread",
+        "parameters": [
+          { "name": "forum_id", "in": "query", "required": true, "schema": { "type": "integer" } },
+          { "name": "thread_title", "in": "query", "required": true, "schema": { "type": "string" } },
+          { "name": "post_body", "in": "query", "required": true, "schema": { "type": "string" } },
+          { "name": "thread_prefix_id", "in": "query", "schema": { "type": "integer" } },
+          { "name": "thread_tags", "in": "query", "schema": { "type": "string" } }
+        ],
+        "responses": { "200": { "description": "Created thread" } }
+      }
+    },
+    "/threads/{thread_id}": {
+      "get": {
+        "operationId": "getThread",
+        "tags": ["threads"],
+        "summary": "Get thread details",
+        "parameters": [
+          { "name": "thread_id", "in": "path", "required": true, "schema": { "type": "integer" } }
+        ],
+        "responses": { "200": { "description": "Thread details" } }
+      },
+      "put": {
+        "operationId": "editThread",
+        "tags": ["threads"],
+        "summary": "Update thread",
+        "parameters": [
+          { "name": "thread_id", "in": "path", "required": true, "schema": { "type": "integer" } },
+          { "name": "thread_title", "in": "query", "schema": { "type": "string" } },
+          { "name": "thread_prefix_id", "in": "query", "schema": { "type": "integer" } },
+          { "name": "thread_tags", "in": "query", "schema": { "type": "string" } },
+          { "name": "discussion_open", "in": "query", "schema": { "type": "integer" } },
+          { "name": "discussion_sticky", "in": "query", "schema": { "type": "integer" } }
+        ],
+        "responses": { "200": { "description": "Updated thread" } }
+      },
+      "delete": {
+        "operationId": "deleteThread",
+        "tags": ["threads"],
+        "summary": "Delete thread",
+        "parameters": [
+          { "name": "thread_id", "in": "path", "required": true, "schema": { "type": "integer" } },
+          { "name": "reason", "in": "query", "schema": { "type": "string" } }
+        ],
+        "responses": { "200": { "description": "Success" } }
+      }
+    },
+    "/threads/{thread_id}/bump": {
+      "post": {
+        "operationId": "bumpThread",
+        "tags": ["threads"],
+        "summary": "Bump thread",
+        "parameters": [
+          { "name": "thread_id", "in": "path", "required": true, "schema": { "type": "integer" } }
+        ],
+        "responses": { "200": { "description": "Success" } }
+      }
+    },
+    "/threads/{thread_id}/move": {
+      "post": {
+        "operationId": "moveThread",
+        "tags": ["threads"],
+        "summary": "Move thread",
+        "parameters": [
+          { "name": "thread_id", "in": "path", "required": true, "schema": { "type": "integer" } },
+          { "name": "new_forum_id", "in": "query", "required": true, "schema": { "type": "integer" } },
+          { "name": "prefix_id", "in": "query", "schema": { "type": "integer" } },
+          { "name": "title", "in": "query", "schema": { "type": "string" } },
+          { "name": "apply_thread_prefix", "in": "query", "schema": { "type": "integer" } }
+        ],
+        "responses": { "200": { "description": "Success" } }
+      }
+    },
+    "/threads/{thread_id}/hide": {
+      "post": {
+        "operationId": "hideThread",
+        "tags": ["threads"],
+        "summary": "Hide thread",
+        "parameters": [
+          { "name": "thread_id", "in": "path", "required": true, "schema": { "type": "integer" } },
+          { "name": "reason", "in": "query", "schema": { "type": "string" } }
+        ],
+        "responses": { "200": { "description": "Success" } }
+      }
+    },
+    "/threads/{thread_id}/followers": {
+      "get": {
+        "operationId": "getThreadFollowers",
+        "tags": ["threads"],
+        "summary": "List thread followers",
+        "parameters": [
+          { "name": "thread_id", "in": "path", "required": true, "schema": { "type": "integer" } }
+        ],
+        "responses": { "200": { "description": "Thread followers" } }
+      },
+      "post": {
+        "operationId": "followThread",
+        "tags": ["threads"],
+        "summary": "Follow thread",
+        "parameters": [
+          { "name": "thread_id", "in": "path", "required": true, "schema": { "type": "integer" } },
+          { "name": "email", "in": "query", "schema": { "type": "integer" } }
+        ],
+        "responses": { "200": { "description": "Success" } }
+      },
+      "delete": {
+        "operationId": "unfollowThread",
+        "tags": ["threads"],
+        "summary": "Unfollow thread",
+        "parameters": [
+          { "name": "thread_id", "in": "path", "required": true, "schema": { "type": "integer" } }
+        ],
+        "responses": { "200": { "description": "Success" } }
+      }
+    },
+    "/threads/followed": {
+      "get": {
+        "operationId": "getFollowedThreads",
+        "tags": ["threads"],
+        "summary": "List followed threads",
+        "parameters": [
+          { "name": "total", "in": "query", "schema": { "type": "integer" } }
+        ],
+        "responses": { "200": { "description": "Followed threads" } }
+      }
+    },
+    "/threads/new": {
+      "get": {
+        "operationId": "getNewThreads",
+        "tags": ["threads"],
+        "summary": "List unread threads",
+        "parameters": [
+          { "name": "forum_id", "in": "query", "schema": { "type": "integer" } },
+          { "name": "limit", "in": "query", "schema": { "type": "integer" } },
+          { "name": "data_limit", "in": "query", "schema": { "type": "integer" } }
+        ],
+        "responses": { "200": { "description": "New threads" } }
+      }
+    },
+    "/threads/recent": {
+      "get": {
+        "operationId": "getRecentThreads",
+        "tags": ["threads"],
+        "summary": "List recent threads",
+        "parameters": [
+          { "name": "days", "in": "query", "schema": { "type": "integer" } },
+          { "name": "forum_id", "in": "query", "schema": { "type": "integer" } },
+          { "name": "limit", "in": "query", "schema": { "type": "integer" } },
+          { "name": "data_limit", "in": "query", "schema": { "type": "integer" } }
+        ],
+        "responses": { "200": { "description": "Recent threads" } }
+      }
+    },
+    "/threads/{thread_id}/navigation": {
+      "get": {
+        "operationId": "getThreadNavigation",
+        "tags": ["threads"],
+        "summary": "Thread navigation path",
+        "parameters": [
+          { "name": "thread_id", "in": "path", "required": true, "schema": { "type": "integer" } }
+        ],
+        "responses": { "200": { "description": "Navigation" } }
+      }
+    },
+    "/threads/{thread_id}/poll": {
+      "get": {
+        "operationId": "getThreadPoll",
+        "tags": ["threads"],
+        "summary": "Get poll details",
+        "parameters": [
+          { "name": "thread_id", "in": "path", "required": true, "schema": { "type": "integer" } }
+        ],
+        "responses": { "200": { "description": "Poll details" } }
+      }
+    },
+    "/threads/{thread_id}/poll/votes": {
+      "post": {
+        "operationId": "voteThreadPoll",
+        "tags": ["threads"],
+        "summary": "Vote on poll",
+        "parameters": [
+          { "name": "thread_id", "in": "path", "required": true, "schema": { "type": "integer" } },
+          { "name": "response_id", "in": "query", "required": true, "schema": { "type": "integer" } }
+        ],
+        "responses": { "200": { "description": "Success" } }
+      }
+    },
+    "/threads/{thread_id}/star": {
+      "post": {
+        "operationId": "starThread",
+        "tags": ["threads"],
+        "summary": "Star thread",
+        "parameters": [
+          { "name": "thread_id", "in": "path", "required": true, "schema": { "type": "integer" } }
+        ],
+        "responses": { "200": { "description": "Success" } }
+      },
+      "delete": {
+        "operationId": "unstarThread",
+        "tags": ["threads"],
+        "summary": "Unstar thread",
+        "parameters": [
+          { "name": "thread_id", "in": "path", "required": true, "schema": { "type": "integer" } }
+        ],
+        "responses": { "200": { "description": "Success" } }
+      }
+    },
+    "/threads/attachments": {
+      "post": {
+        "operationId": "uploadThreadAttachment",
+        "tags": ["threads"],
+        "summary": "Upload thread attachment",
+        "parameters": [
+          { "name": "forum_id", "in": "query", "required": true, "schema": { "type": "integer" } }
+        ],
+        "responses": { "200": { "description": "Attachment" } }
+      },
+      "delete": {
+        "operationId": "deleteThreadAttachment",
+        "tags": ["threads"],
+        "summary": "Delete thread attachment",
+        "parameters": [
+          { "name": "forum_id", "in": "query", "required": true, "schema": { "type": "integer" } },
+          { "name": "attachment_id", "in": "query", "required": true, "schema": { "type": "integer" } }
+        ],
+        "responses": { "200": { "description": "Success" } }
+      }
+    },
+    "/contests": {
+      "post": {
+        "operationId": "createContest",
+        "tags": ["contests"],
+        "summary": "Create contest thread",
+        "parameters": [
+          { "name": "forum_id", "in": "query", "required": true, "schema": { "type": "integer" } },
+          { "name": "thread_title", "in": "query", "required": true, "schema": { "type": "string" } },
+          { "name": "post_body", "in": "query", "required": true, "schema": { "type": "string" } },
+          { "name": "count_winners", "in": "query", "required": true, "schema": { "type": "integer" } },
+          { "name": "length_value", "in": "query", "required": true, "schema": { "type": "integer" } },
+          { "name": "length_option", "in": "query", "required": true, "schema": { "type": "string" } },
+          { "name": "require_like_count", "in": "query", "schema": { "type": "integer" } },
+          { "name": "require_total_like_count", "in": "query", "schema": { "type": "integer" } },
+          { "name": "secret_answer", "in": "query", "schema": { "type": "string" } },
+          { "name": "thread_prefix_id", "in": "query", "schema": { "type": "integer" } },
+          { "name": "thread_tags", "in": "query", "schema": { "type": "string" } },
+          { "name": "prize_data_ids", "in": "query", "schema": { "type": "string" } }
+        ],
+        "responses": { "200": { "description": "Created contest" } }
+      }
+    },
+    "/contests/{thread_id}/finish": {
+      "post": {
+        "operationId": "finishContest",
+        "tags": ["contests"],
+        "summary": "Finish contest",
+        "parameters": [
+          { "name": "thread_id", "in": "path", "required": true, "schema": { "type": "integer" } }
+        ],
+        "responses": { "200": { "description": "Success" } }
+      }
+    },
+    "/claims": {
+      "post": {
+        "operationId": "createClaim",
+        "tags": ["contests"],
+        "summary": "Create thread claim",
+        "parameters": [
+          { "name": "thread_id", "in": "query", "required": true, "schema": { "type": "integer" } },
+          { "name": "comment", "in": "query", "schema": { "type": "string" } }
+        ],
+        "responses": { "200": { "description": "Success" } }
+      }
+    },
+    "/posts": {
+      "get": {
+        "operationId": "getPosts",
+        "tags": ["posts"],
+        "summary": "List posts",
+        "parameters": [
+          { "name": "thread_id", "in": "query", "schema": { "type": "integer" } },
+          { "name": "page", "in": "query", "schema": { "type": "integer" } },
+          { "name": "limit", "in": "query", "schema": { "type": "integer" } },
+          { "name": "order", "in": "query", "schema": { "type": "string" } },
+          { "name": "page_of_post_id", "in": "query", "schema": { "type": "integer" } }
+        ],
+        "responses": { "200": { "description": "Posts list" } }
+      },
+      "post": {
+        "operationId": "createPost",
+        "tags": ["posts"],
+        "summary": "Create post",
+        "parameters": [
+          { "name": "thread_id", "in": "query", "required": true, "schema": { "type": "integer" } },
+          { "name": "post_body", "in": "query", "required": true, "schema": { "type": "string" } },
+          { "name": "quote_post_id", "in": "query", "schema": { "type": "integer" } }
+        ],
+        "responses": { "200": { "description": "Created post" } }
+      }
+    },
+    "/posts/{post_id}": {
+      "get": {
+        "operationId": "getPost",
+        "tags": ["posts"],
+        "summary": "Get post details",
+        "parameters": [
+          { "name": "post_id", "in": "path", "required": true, "schema": { "type": "integer" } }
+        ],
+        "responses": { "200": { "description": "Post details" } }
+      },
+      "put": {
+        "operationId": "editPost",
+        "tags": ["posts"],
+        "summary": "Edit post",
+        "parameters": [
+          { "name": "post_id", "in": "path", "required": true, "schema": { "type": "integer" } },
+          { "name": "post_body", "in": "query", "schema": { "type": "string" } },
+          { "name": "message_state", "in": "query", "schema": { "type": "string" } }
+        ],
+        "responses": { "200": { "description": "Updated post" } }
+      },
+      "delete": {
+        "operationId": "deletePost",
+        "tags": ["posts"],
+        "summary": "Delete post",
+        "parameters": [
+          { "name": "post_id", "in": "path", "required": true, "schema": { "type": "integer" } },
+          { "name": "reason", "in": "query", "schema": { "type": "string" } }
+        ],
+        "responses": { "200": { "description": "Success" } }
+      }
+    },
+    "/posts/{post_id}/likes": {
+      "get": {
+        "operationId": "getPostLikes",
+        "tags": ["posts"],
+        "summary": "List post likes",
+        "parameters": [
+          { "name": "post_id", "in": "path", "required": true, "schema": { "type": "integer" } },
+          { "name": "page", "in": "query", "schema": { "type": "integer" } }
+        ],
+        "responses": { "200": { "description": "Likes list" } }
+      },
+      "post": {
+        "operationId": "likePost",
+        "tags": ["posts"],
+        "summary": "Like post",
+        "parameters": [
+          { "name": "post_id", "in": "path", "required": true, "schema": { "type": "integer" } }
+        ],
+        "responses": { "200": { "description": "Success" } }
+      },
+      "delete": {
+        "operationId": "unlikePost",
+        "tags": ["posts"],
+        "summary": "Unlike post",
+        "parameters": [
+          { "name": "post_id", "in": "path", "required": true, "schema": { "type": "integer" } }
+        ],
+        "responses": { "200": { "description": "Success" } }
+      }
+    },
+    "/posts/{post_id}/report": {
+      "post": {
+        "operationId": "reportPost",
+        "tags": ["posts"],
+        "summary": "Report post",
+        "parameters": [
+          { "name": "post_id", "in": "path", "required": true, "schema": { "type": "integer" } },
+          { "name": "message", "in": "query", "required": true, "schema": { "type": "string" } }
+        ],
+        "responses": { "200": { "description": "Success" } }
+      }
+    },
+    "/posts/attachments": {
+      "post": {
+        "operationId": "uploadPostAttachment",
+        "tags": ["posts"],
+        "summary": "Upload post attachment",
+        "parameters": [
+          { "name": "post_id", "in": "query", "schema": { "type": "integer" } },
+          { "name": "thread_id", "in": "query", "schema": { "type": "integer" } }
+        ],
+        "responses": { "200": { "description": "Attachment" } }
+      }
+    },
+    "/posts/{post_id}/attachments": {
+      "get": {
+        "operationId": "getPostAttachments",
+        "tags": ["posts"],
+        "summary": "List post attachments",
+        "parameters": [
+          { "name": "post_id", "in": "path", "required": true, "schema": { "type": "integer" } }
+        ],
+        "responses": { "200": { "description": "Attachments" } }
+      }
+    },
+    "/posts/{post_id}/attachments/{attachment_id}": {
+      "delete": {
+        "operationId": "deletePostAttachment",
+        "tags": ["posts"],
+        "summary": "Delete attachment",
+        "parameters": [
+          { "name": "post_id", "in": "path", "required": true, "schema": { "type": "integer" } },
+          { "name": "attachment_id", "in": "path", "required": true, "schema": { "type": "integer" } }
+        ],
+        "responses": { "200": { "description": "Success" } }
+      }
+    },
+    "/posts/unread": {
+      "get": {
+        "operationId": "getUnreadPosts",
+        "tags": ["posts"],
+        "summary": "Get unread posts",
+        "parameters": [
+          { "name": "forum_id", "in": "query", "schema": { "type": "integer" } },
+          { "name": "limit", "in": "query", "schema": { "type": "integer" } }
+        ],
+        "responses": { "200": { "description": "Unread posts" } }
+      }
+    },
+    "/posts/comments": {
+      "get": {
+        "operationId": "getPostComments",
+        "tags": ["postComments"],
+        "summary": "List post comments",
+        "parameters": [
+          { "name": "post_id", "in": "query", "required": true, "schema": { "type": "integer" } },
+          { "name": "before", "in": "query", "schema": { "type": "integer" } }
+        ],
+        "responses": { "200": { "description": "Comments" } }
+      },
+      "post": {
+        "operationId": "createPostComment",
+        "tags": ["postComments"],
+        "summary": "Create post comment",
+        "parameters": [
+          { "name": "post_id", "in": "query", "required": true, "schema": { "type": "integer" } },
+          { "name": "comment_body", "in": "query", "required": true, "schema": { "type": "string" } }
+        ],
+        "responses": { "200": { "description": "Created comment" } }
+      },
+      "put": {
+        "operationId": "editPostComment",
+        "tags": ["postComments"],
+        "summary": "Edit post comment",
+        "parameters": [
+          { "name": "comment_id", "in": "query", "required": true, "schema": { "type": "integer" } },
+          { "name": "comment_body", "in": "query", "required": true, "schema": { "type": "string" } }
+        ],
+        "responses": { "200": { "description": "Updated comment" } }
+      },
+      "delete": {
+        "operationId": "deletePostComment",
+        "tags": ["postComments"],
+        "summary": "Delete post comment",
+        "parameters": [
+          { "name": "comment_id", "in": "query", "required": true, "schema": { "type": "integer" } }
+        ],
+        "responses": { "200": { "description": "Success" } }
+      }
+    },
+    "/posts/comments/report": {
+      "post": {
+        "operationId": "reportPostComment",
+        "tags": ["postComments"],
+        "summary": "Report post comment",
+        "parameters": [
+          { "name": "comment_id", "in": "query", "required": true, "schema": { "type": "integer" } },
+          { "name": "message", "in": "query", "required": true, "schema": { "type": "string" } }
+        ],
+        "responses": { "200": { "description": "Success" } }
+      }
+    },
+    "/users/{user_id}/profile-posts": {
+      "get": {
+        "operationId": "getUserProfilePosts",
+        "tags": ["profilePosts"],
+        "summary": "List user profile posts",
+        "parameters": [
+          { "name": "user_id", "in": "path", "required": true, "schema": { "type": "integer" } },
+          { "name": "page", "in": "query", "schema": { "type": "integer" } },
+          { "name": "limit", "in": "query", "schema": { "type": "integer" } }
+        ],
+        "responses": { "200": { "description": "Profile posts" } }
+      }
+    },
+    "/profile-posts": {
+      "post": {
+        "operationId": "createProfilePost",
+        "tags": ["profilePosts"],
+        "summary": "Create profile post",
+        "parameters": [
+          { "name": "user_id", "in": "query", "required": true, "schema": { "type": "integer" } },
+          { "name": "post_body", "in": "query", "required": true, "schema": { "type": "string" } }
+        ],
+        "responses": { "200": { "description": "Created profile post" } }
+      }
+    },
+    "/profile-posts/{profile_post_id}": {
+      "get": {
+        "operationId": "getProfilePost",
+        "tags": ["profilePosts"],
+        "summary": "Get profile post",
+        "parameters": [
+          { "name": "profile_post_id", "in": "path", "required": true, "schema": { "type": "integer" } }
+        ],
+        "responses": { "200": { "description": "Profile post" } }
+      },
+      "put": {
+        "operationId": "editProfilePost",
+        "tags": ["profilePosts"],
+        "summary": "Edit profile post",
+        "parameters": [
+          { "name": "profile_post_id", "in": "path", "required": true, "schema": { "type": "integer" } },
+          { "name": "post_body", "in": "query", "schema": { "type": "string" } }
+        ],
+        "responses": { "200": { "description": "Updated profile post" } }
+      },
+      "delete": {
+        "operationId": "deleteProfilePost",
+        "tags": ["profilePosts"],
+        "summary": "Delete profile post",
+        "parameters": [
+          { "name": "profile_post_id", "in": "path", "required": true, "schema": { "type": "integer" } },
+          { "name": "reason", "in": "query", "schema": { "type": "string" } }
+        ],
+        "responses": { "200": { "description": "Success" } }
+      }
+    },
+    "/profile-posts/{profile_post_id}/likes": {
+      "get": {
+        "operationId": "getProfilePostLikes",
+        "tags": ["profilePosts"],
+        "summary": "List profile post likes",
+        "parameters": [
+          { "name": "profile_post_id", "in": "path", "required": true, "schema": { "type": "integer" } }
+        ],
+        "responses": { "200": { "description": "Likes" } }
+      },
+      "post": {
+        "operationId": "likeProfilePost",
+        "tags": ["profilePosts"],
+        "summary": "Like profile post",
+        "parameters": [
+          { "name": "profile_post_id", "in": "path", "required": true, "schema": { "type": "integer" } }
+        ],
+        "responses": { "200": { "description": "Success" } }
+      },
+      "delete": {
+        "operationId": "unlikeProfilePost",
+        "tags": ["profilePosts"],
+        "summary": "Unlike profile post",
+        "parameters": [
+          { "name": "profile_post_id", "in": "path", "required": true, "schema": { "type": "integer" } }
+        ],
+        "responses": { "200": { "description": "Success" } }
+      }
+    },
+    "/profile-posts/{profile_post_id}/stick": {
+      "post": {
+        "operationId": "stickProfilePost",
+        "tags": ["profilePosts"],
+        "summary": "Stick profile post",
+        "parameters": [
+          { "name": "profile_post_id", "in": "path", "required": true, "schema": { "type": "integer" } }
+        ],
+        "responses": { "200": { "description": "Success" } }
+      },
+      "delete": {
+        "operationId": "unstickProfilePost",
+        "tags": ["profilePosts"],
+        "summary": "Unstick profile post",
+        "parameters": [
+          { "name": "profile_post_id", "in": "path", "required": true, "schema": { "type": "integer" } }
+        ],
+        "responses": { "200": { "description": "Success" } }
+      }
+    },
+    "/profile-posts/{profile_post_id}/report": {
+      "post": {
+        "operationId": "reportProfilePost",
+        "tags": ["profilePosts"],
+        "summary": "Report profile post",
+        "parameters": [
+          { "name": "profile_post_id", "in": "path", "required": true, "schema": { "type": "integer" } },
+          { "name": "message", "in": "query", "required": true, "schema": { "type": "string" } }
+        ],
+        "responses": { "200": { "description": "Success" } }
+      },
+      "get": {
+        "operationId": "getProfilePostReportReasons",
+        "tags": ["profilePosts"],
+        "summary": "Get report reasons",
+        "parameters": [
+          { "name": "profile_post_id", "in": "path", "required": true, "schema": { "type": "integer" } }
+        ],
+        "responses": { "200": { "description": "Report reasons" } }
+      }
+    },
+    "/profile-posts/{profile_post_id}/comments/{comment_id}": {
+      "get": {
+        "operationId": "getProfilePostComment",
+        "tags": ["profilePosts"],
+        "summary": "Get profile post comment",
+        "parameters": [
+          { "name": "profile_post_id", "in": "path", "required": true, "schema": { "type": "integer" } },
+          { "name": "comment_id", "in": "path", "required": true, "schema": { "type": "integer" } }
+        ],
+        "responses": { "200": { "description": "Comment" } }
+      }
+    },
+    "/profile-posts/comments/{comment_id}/report": {
+      "post": {
+        "operationId": "reportProfilePostComment",
+        "tags": ["profilePosts"],
+        "summary": "Report profile post comment",
+        "parameters": [
+          { "name": "comment_id", "in": "path", "required": true, "schema": { "type": "integer" } },
+          { "name": "message", "in": "query", "required": true, "schema": { "type": "string" } }
+        ],
+        "responses": { "200": { "description": "Success" } }
+      }
+    },
+    "/users": {
+      "get": {
+        "operationId": "getUsers",
+        "tags": ["users"],
+        "summary": "List users",
+        "parameters": [
+          { "name": "page", "in": "query", "schema": { "type": "integer" } },
+          { "name": "limit", "in": "query", "schema": { "type": "integer" } }
+        ],
+        "responses": { "200": { "description": "Users list" } }
+      }
+    },
+    "/users/{user_id}": {
+      "get": {
+        "operationId": "getUser",
+        "tags": ["users"],
+        "summary": "Get user details",
+        "parameters": [
+          { "name": "user_id", "in": "path", "required": true, "schema": { "type": "integer" } }
+        ],
+        "responses": { "200": { "description": "User details" } }
+      },
+      "put": {
+        "operationId": "editUser",
+        "tags": ["users"],
+        "summary": "Edit user",
+        "parameters": [
+          { "name": "user_id", "in": "path", "required": true, "schema": { "type": "integer" } },
+          { "name": "password", "in": "query", "schema": { "type": "string" } },
+          { "name": "password_old", "in": "query", "schema": { "type": "string" } },
+          { "name": "password_algo", "in": "query", "schema": { "type": "string" } },
+          { "name": "user_email", "in": "query", "schema": { "type": "string" } },
+          { "name": "username", "in": "query", "schema": { "type": "string" } },
+          { "name": "user_title", "in": "query", "schema": { "type": "string" } },
+          { "name": "primary_group_id", "in": "query", "schema": { "type": "integer" } },
+          { "name": "secondary_group_ids", "in": "query", "schema": { "type": "string" } },
+          { "name": "user_dob_day", "in": "query", "schema": { "type": "integer" } },
+          { "name": "user_dob_month", "in": "query", "schema": { "type": "integer" } },
+          { "name": "user_dob_year", "in": "query", "schema": { "type": "integer" } },
+          { "name": "fields", "in": "query", "schema": { "type": "object" } }
+        ],
+        "responses": { "200": { "description": "Updated user" } }
+      }
+    },
+    "/users/{user_id}/followers": {
+      "get": {
+        "operationId": "getUserFollowers",
+        "tags": ["users"],
+        "summary": "List user followers",
+        "parameters": [
+          { "name": "user_id", "in": "path", "required": true, "schema": { "type": "integer" } },
+          { "name": "order", "in": "query", "schema": { "type": "string" } },
+          { "name": "page", "in": "query", "schema": { "type": "integer" } },
+          { "name": "limit", "in": "query", "schema": { "type": "integer" } }
+        ],
+        "responses": { "200": { "description": "Followers" } }
+      },
+      "post": {
+        "operationId": "followUser",
+        "tags": ["users"],
+        "summary": "Follow user",
+        "parameters": [
+          { "name": "user_id", "in": "path", "required": true, "schema": { "type": "integer" } }
+        ],
+        "responses": { "200": { "description": "Success" } }
+      },
+      "delete": {
+        "operationId": "unfollowUser",
+        "tags": ["users"],
+        "summary": "Unfollow user",
+        "parameters": [
+          { "name": "user_id", "in": "path", "required": true, "schema": { "type": "integer" } }
+        ],
+        "responses": { "200": { "description": "Success" } }
+      }
+    },
+    "/users/{user_id}/followings": {
+      "get": {
+        "operationId": "getUserFollowings",
+        "tags": ["users"],
+        "summary": "List user followings",
+        "parameters": [
+          { "name": "user_id", "in": "path", "required": true, "schema": { "type": "integer" } },
+          { "name": "order", "in": "query", "schema": { "type": "string" } },
+          { "name": "page", "in": "query", "schema": { "type": "integer" } },
+          { "name": "limit", "in": "query", "schema": { "type": "integer" } }
+        ],
+        "responses": { "200": { "description": "Followings" } }
+      }
+    },
+    "/users/{user_id}/likes": {
+      "get": {
+        "operationId": "getUserLikes",
+        "tags": ["users"],
+        "summary": "List user likes",
+        "parameters": [
+          { "name": "user_id", "in": "path", "required": true, "schema": { "type": "integer" } },
+          { "name": "page", "in": "query", "schema": { "type": "integer" } }
+        ],
+        "responses": { "200": { "description": "Likes" } }
+      }
+    },
+    "/users/{user_id}/timeline": {
+      "get": {
+        "operationId": "getUserTimeline",
+        "tags": ["users"],
+        "summary": "User timeline",
+        "parameters": [
+          { "name": "user_id", "in": "path", "required": true, "schema": { "type": "integer" } },
+          { "name": "page", "in": "query", "schema": { "type": "integer" } },
+          { "name": "limit", "in": "query", "schema": { "type": "integer" } }
+        ],
+        "responses": { "200": { "description": "Timeline" } }
+      }
+    },
+    "/users/{user_id}/claims": {
+      "get": {
+        "operationId": "getUserClaims",
+        "tags": ["users"],
+        "summary": "Get user claims",
+        "parameters": [
+          { "name": "user_id", "in": "path", "required": true, "schema": { "type": "integer" } }
+        ],
+        "responses": { "200": { "description": "Claims" } }
+      }
+    },
+    "/users/{user_id}/avatar": {
+      "post": {
+        "operationId": "uploadAvatar",
+        "tags": ["users"],
+        "summary": "Upload avatar",
+        "parameters": [
+          { "name": "user_id", "in": "path", "required": true, "schema": { "type": "integer" } }
+        ],
+        "responses": { "200": { "description": "Success" } }
+      },
+      "delete": {
+        "operationId": "deleteAvatar",
+        "tags": ["users"],
+        "summary": "Delete avatar",
+        "parameters": [
+          { "name": "user_id", "in": "path", "required": true, "schema": { "type": "integer" } }
+        ],
+        "responses": { "200": { "description": "Success" } }
+      }
+    },
+    "/users/{user_id}/avatar/crop": {
+      "post": {
+        "operationId": "cropAvatar",
+        "tags": ["users"],
+        "summary": "Crop avatar",
+        "parameters": [
+          { "name": "user_id", "in": "path", "required": true, "schema": { "type": "integer" } },
+          { "name": "x", "in": "query", "required": true, "schema": { "type": "integer" } },
+          { "name": "y", "in": "query", "required": true, "schema": { "type": "integer" } },
+          { "name": "crop_size", "in": "query", "required": true, "schema": { "type": "integer" } }
+        ],
+        "responses": { "200": { "description": "Success" } }
+      }
+    },
+    "/users/{user_id}/background": {
+      "post": {
+        "operationId": "uploadBackground",
+        "tags": ["users"],
+        "summary": "Upload background",
+        "parameters": [
+          { "name": "user_id", "in": "path", "required": true, "schema": { "type": "integer" } }
+        ],
+        "responses": { "200": { "description": "Success" } }
+      },
+      "delete": {
+        "operationId": "deleteBackground",
+        "tags": ["users"],
+        "summary": "Delete background",
+        "parameters": [
+          { "name": "user_id", "in": "path", "required": true, "schema": { "type": "integer" } }
+        ],
+        "responses": { "200": { "description": "Success" } }
+      }
+    },
+    "/users/{user_id}/background/crop": {
+      "post": {
+        "operationId": "cropBackground",
+        "tags": ["users"],
+        "summary": "Crop background",
+        "parameters": [
+          { "name": "user_id", "in": "path", "required": true, "schema": { "type": "integer" } },
+          { "name": "x", "in": "query", "required": true, "schema": { "type": "integer" } },
+          { "name": "y", "in": "query", "required": true, "schema": { "type": "integer" } },
+          { "name": "crop_size", "in": "query", "required": true, "schema": { "type": "integer" } }
+        ],
+        "responses": { "200": { "description": "Success" } }
+      }
+    },
+    "/users/ignored": {
+      "get": {
+        "operationId": "getIgnoredUsers",
+        "tags": ["users"],
+        "summary": "List ignored users",
+        "parameters": [
+          { "name": "total", "in": "query", "schema": { "type": "integer" } }
+        ],
+        "responses": { "200": { "description": "Ignored users" } }
+      }
+    },
+    "/users/find": {
+      "get": {
+        "operationId": "findUser",
+        "tags": ["users"],
+        "summary": "Find user by username/email",
+        "parameters": [
+          { "name": "username", "in": "query", "schema": { "type": "string" } },
+          { "name": "user_email", "in": "query", "schema": { "type": "string" } },
+          { "name": "custom_fields", "in": "query", "schema": { "type": "string" } }
+        ],
+        "responses": { "200": { "description": "Found user" } }
+      }
+    },
+    "/users/fields": {
+      "get": {
+        "operationId": "getUserFields",
+        "tags": ["users"],
+        "summary": "List custom user fields",
+        "parameters": [],
+        "responses": { "200": { "description": "User fields" } }
+      }
+    },
+    "/users/secret-answer/types": {
+      "get": {
+        "operationId": "getSecretAnswerTypes",
+        "tags": ["users"],
+        "summary": "Secret answer types",
+        "parameters": [],
+        "responses": { "200": { "description": "Types" } }
+      }
+    },
+    "/account/secret-answer/reset": {
+      "post": {
+        "operationId": "resetSecretAnswer",
+        "tags": ["users"],
+        "summary": "Reset secret answer",
+        "parameters": [
+          { "name": "secret_answer", "in": "query", "required": true, "schema": { "type": "string" } }
+        ],
+        "responses": { "200": { "description": "Success" } }
+      },
+      "delete": {
+        "operationId": "cancelSecretAnswerReset",
+        "tags": ["users"],
+        "summary": "Cancel secret answer reset",
+        "parameters": [],
+        "responses": { "200": { "description": "Success" } }
+      }
+    },
+    "/conversations": {
+      "get": {
+        "operationId": "getConversations",
+        "tags": ["conversations"],
+        "summary": "List conversations",
+        "parameters": [
+          { "name": "page", "in": "query", "schema": { "type": "integer" } },
+          { "name": "limit", "in": "query", "schema": { "type": "integer" } }
+        ],
+        "responses": { "200": { "description": "Conversations" } }
+      },
+      "post": {
+        "operationId": "createConversation",
+        "tags": ["conversations"],
+        "summary": "Create conversation",
+        "parameters": [
+          { "name": "conversation_title", "in": "query", "required": true, "schema": { "type": "string" } },
+          { "name": "recipients", "in": "query", "required": true, "schema": { "type": "string" } },
+          { "name": "message_body", "in": "query", "required": true, "schema": { "type": "string" } },
+          { "name": "open_invite", "in": "query", "schema": { "type": "integer" } },
+          { "name": "conversation_locked", "in": "query", "schema": { "type": "integer" } }
+        ],
+        "responses": { "200": { "description": "Created conversation" } }
+      },
+      "put": {
+        "operationId": "updateConversation",
+        "tags": ["conversations"],
+        "summary": "Update conversation",
+        "parameters": [
+          { "name": "conversation_id", "in": "query", "required": true, "schema": { "type": "integer" } },
+          { "name": "conversation_title", "in": "query", "schema": { "type": "string" } },
+          { "name": "open_invite", "in": "query", "schema": { "type": "integer" } },
+          { "name": "conversation_locked", "in": "query", "schema": { "type": "integer" } }
+        ],
+        "responses": { "200": { "description": "Updated conversation" } }
+      },
+      "delete": {
+        "operationId": "deleteConversation",
+        "tags": ["conversations"],
+        "summary": "Delete conversation",
+        "parameters": [
+          { "name": "conversation_id", "in": "query", "required": true, "schema": { "type": "integer" } }
+        ],
+        "responses": { "200": { "description": "Success" } }
+      }
+    },
+    "/conversations/{conversation_id}": {
+      "get": {
+        "operationId": "getConversation",
+        "tags": ["conversations"],
+        "summary": "Get conversation",
+        "parameters": [
+          { "name": "conversation_id", "in": "path", "required": true, "schema": { "type": "integer" } }
+        ],
+        "responses": { "200": { "description": "Conversation" } }
+      }
+    },
+    "/conversations/{conversation_id}/read": {
+      "post": {
+        "operationId": "markConversationRead",
+        "tags": ["conversations"],
+        "summary": "Mark as read",
+        "parameters": [
+          { "name": "conversation_id", "in": "path", "required": true, "schema": { "type": "integer" } }
+        ],
+        "responses": { "200": { "description": "Success" } }
+      }
+    },
+    "/conversations/{conversation_id}/kick": {
+      "post": {
+        "operationId": "kickConversationParticipant",
+        "tags": ["conversations"],
+        "summary": "Kick participant",
+        "parameters": [
+          { "name": "conversation_id", "in": "path", "required": true, "schema": { "type": "integer" } },
+          { "name": "user_id", "in": "query", "required": true, "schema": { "type": "integer" } }
+        ],
+        "responses": { "200": { "description": "Success" } }
+      }
+    },
+    "/conversations/{conversation_id}/invite": {
+      "post": {
+        "operationId": "inviteConversationParticipant",
+        "tags": ["conversations"],
+        "summary": "Invite participant",
+        "parameters": [
+          { "name": "conversation_id", "in": "path", "required": true, "schema": { "type": "integer" } },
+          { "name": "recipients", "in": "query", "required": true, "schema": { "type": "string" } }
+        ],
+        "responses": { "200": { "description": "Success" } }
+      }
+    },
+    "/conversations/{conversation_id}/star": {
+      "post": {
+        "operationId": "starConversation",
+        "tags": ["conversations"],
+        "summary": "Star conversation",
+        "parameters": [
+          { "name": "conversation_id", "in": "path", "required": true, "schema": { "type": "integer" } }
+        ],
+        "responses": { "200": { "description": "Success" } }
+      },
+      "delete": {
+        "operationId": "unstarConversation",
+        "tags": ["conversations"],
+        "summary": "Unstar conversation",
+        "parameters": [
+          { "name": "conversation_id", "in": "path", "required": true, "schema": { "type": "integer" } }
+        ],
+        "responses": { "200": { "description": "Success" } }
+      }
+    },
+    "/conversations/{conversation_id}/messages": {
+      "get": {
+        "operationId": "getConversationMessages",
+        "tags": ["conversations"],
+        "summary": "List messages",
+        "parameters": [
+          { "name": "conversation_id", "in": "path", "required": true, "schema": { "type": "integer" } },
+          { "name": "page", "in": "query", "schema": { "type": "integer" } },
+          { "name": "limit", "in": "query", "schema": { "type": "integer" } },
+          { "name": "order", "in": "query", "schema": { "type": "string" } },
+          { "name": "before", "in": "query", "schema": { "type": "integer" } },
+          { "name": "after", "in": "query", "schema": { "type": "integer" } }
+        ],
+        "responses": { "200": { "description": "Messages" } }
+      },
+      "post": {
+        "operationId": "sendConversationMessage",
+        "tags": ["conversations"],
+        "summary": "Send message",
+        "parameters": [
+          { "name": "conversation_id", "in": "path", "required": true, "schema": { "type": "integer" } },
+          { "name": "message_body", "in": "query", "required": true, "schema": { "type": "string" } }
+        ],
+        "responses": { "200": { "description": "Sent message" } }
+      }
+    },
+    "/conversations/{conversation_id}/messages/{message_id}": {
+      "put": {
+        "operationId": "editConversationMessage",
+        "tags": ["conversations"],
+        "summary": "Edit message",
+        "parameters": [
+          { "name": "conversation_id", "in": "path", "required": true, "schema": { "type": "integer" } },
+          { "name": "message_id", "in": "path", "required": true, "schema": { "type": "integer" } },
+          { "name": "message_body", "in": "query", "required": true, "schema": { "type": "string" } }
+        ],
+        "responses": { "200": { "description": "Updated message" } }
+      },
+      "delete": {
+        "operationId": "deleteConversationMessage",
+        "tags": ["conversations"],
+        "summary": "Delete message",
+        "parameters": [
+          { "name": "conversation_id", "in": "path", "required": true, "schema": { "type": "integer" } },
+          { "name": "message_id", "in": "path", "required": true, "schema": { "type": "integer" } }
+        ],
+        "responses": { "200": { "description": "Success" } }
+      }
+    },
+    "/conversations/{conversation_id}/messages/{message_id}/stick": {
+      "post": {
+        "operationId": "stickConversationMessage",
+        "tags": ["conversations"],
+        "summary": "Stick message",
+        "parameters": [
+          { "name": "conversation_id", "in": "path", "required": true, "schema": { "type": "integer" } },
+          { "name": "message_id", "in": "path", "required": true, "schema": { "type": "integer" } }
+        ],
+        "responses": { "200": { "description": "Success" } }
+      },
+      "delete": {
+        "operationId": "unstickConversationMessage",
+        "tags": ["conversations"],
+        "summary": "Unstick message",
+        "parameters": [
+          { "name": "conversation_id", "in": "path", "required": true, "schema": { "type": "integer" } },
+          { "name": "message_id", "in": "path", "required": true, "schema": { "type": "integer" } }
+        ],
+        "responses": { "200": { "description": "Success" } }
+      }
+    },
+    "/conversations/messages/{message_id}": {
+      "get": {
+        "operationId": "getConversationMessageById",
+        "tags": ["conversations"],
+        "summary": "Get message by ID",
+        "parameters": [
+          { "name": "message_id", "in": "path", "required": true, "schema": { "type": "integer" } }
+        ],
+        "responses": { "200": { "description": "Message" } }
+      }
+    },
+    "/conversations/read-all": {
+      "post": {
+        "operationId": "markAllConversationsRead",
+        "tags": ["conversations"],
+        "summary": "Mark all read",
+        "parameters": [],
+        "responses": { "200": { "description": "Success" } }
+      }
+    },
+    "/conversations/start": {
+      "post": {
+        "operationId": "startConversation",
+        "tags": ["conversations"],
+        "summary": "Start conversation",
+        "parameters": [
+          { "name": "recipient_id", "in": "query", "required": true, "schema": { "type": "integer" } },
+          { "name": "message_body", "in": "query", "required": true, "schema": { "type": "string" } }
+        ],
+        "responses": { "200": { "description": "Started conversation" } }
+      }
+    },
+    "/conversations/save": {
+      "post": {
+        "operationId": "saveConversation",
+        "tags": ["conversations"],
+        "summary": "Save conversation",
+        "parameters": [
+          { "name": "conversation_id", "in": "query", "required": true, "schema": { "type": "integer" } }
+        ],
+        "responses": { "200": { "description": "Success" } }
+      }
+    },
+    "/conversations/search": {
+      "post": {
+        "operationId": "searchConversations",
+        "tags": ["conversations"],
+        "summary": "Search conversations",
+        "parameters": [
+          { "name": "q", "in": "query", "required": true, "schema": { "type": "string" } },
+          { "name": "page", "in": "query", "schema": { "type": "integer" } }
+        ],
+        "responses": { "200": { "description": "Search results" } }
+      }
+    },
+    "/notifications/{notification_id}/content": {
+      "get": {
+        "operationId": "getNotificationContent",
+        "tags": ["notifications"],
+        "summary": "Get notification content",
+        "parameters": [
+          { "name": "notification_id", "in": "path", "required": true, "schema": { "type": "integer" } }
+        ],
+        "responses": { "200": { "description": "Notification" } }
+      }
+    },
+    "/notifications/read": {
+      "post": {
+        "operationId": "markNotificationsRead",
+        "tags": ["notifications"],
+        "summary": "Mark notifications read",
+        "parameters": [
+          { "name": "notification_id", "in": "query", "schema": { "type": "integer" } }
+        ],
+        "responses": { "200": { "description": "Success" } }
+      }
+    },
+    "/search/threads": {
+      "post": {
+        "operationId": "searchThreads",
+        "tags": ["search"],
+        "summary": "Search threads",
+        "parameters": [
+          { "name": "q", "in": "query", "required": true, "schema": { "type": "string" } },
+          { "name": "tag", "in": "query", "schema": { "type": "string" } },
+          { "name": "forum_id", "in": "query", "schema": { "type": "integer" } },
+          { "name": "user_id", "in": "query", "schema": { "type": "integer" } },
+          { "name": "page", "in": "query", "schema": { "type": "integer" } },
+          { "name": "limit", "in": "query", "schema": { "type": "integer" } }
+        ],
+        "responses": { "200": { "description": "Search results" } }
+      }
+    },
+    "/search/posts": {
+      "post": {
+        "operationId": "searchPosts",
+        "tags": ["search"],
+        "summary": "Search posts",
+        "parameters": [
+          { "name": "q", "in": "query", "required": true, "schema": { "type": "string" } },
+          { "name": "tag", "in": "query", "schema": { "type": "string" } },
+          { "name": "forum_id", "in": "query", "schema": { "type": "integer" } },
+          { "name": "user_id", "in": "query", "schema": { "type": "integer" } },
+          { "name": "page", "in": "query", "schema": { "type": "integer" } },
+          { "name": "limit", "in": "query", "schema": { "type": "integer" } }
+        ],
+        "responses": { "200": { "description": "Search results" } }
+      }
+    },
+    "/search/profile-posts": {
+      "post": {
+        "operationId": "searchProfilePosts",
+        "tags": ["search"],
+        "summary": "Search profile posts",
+        "parameters": [
+          { "name": "q", "in": "query", "required": true, "schema": { "type": "string" } },
+          { "name": "user_id", "in": "query", "schema": { "type": "integer" } },
+          { "name": "page", "in": "query", "schema": { "type": "integer" } },
+          { "name": "limit", "in": "query", "schema": { "type": "integer" } }
+        ],
+        "responses": { "200": { "description": "Search results" } }
+      }
+    },
+    "/search/users": {
+      "post": {
+        "operationId": "searchUsers",
+        "tags": ["search"],
+        "summary": "Search users",
+        "parameters": [
+          { "name": "q", "in": "query", "required": true, "schema": { "type": "string" } },
+          { "name": "custom_fields", "in": "query", "schema": { "type": "string" } },
+          { "name": "page", "in": "query", "schema": { "type": "integer" } },
+          { "name": "limit", "in": "query", "schema": { "type": "integer" } }
+        ],
+        "responses": { "200": { "description": "Search results" } }
+      }
+    },
+    "/search/tagged": {
+      "post": {
+        "operationId": "searchTagged",
+        "tags": ["search"],
+        "summary": "Search tagged content",
+        "parameters": [
+          { "name": "tag", "in": "query", "required": true, "schema": { "type": "string" } },
+          { "name": "tags", "in": "query", "schema": { "type": "string" } },
+          { "name": "page", "in": "query", "schema": { "type": "integer" } }
+        ],
+        "responses": { "200": { "description": "Search results" } }
+      }
+    },
+    "/search/{search_id}/results": {
+      "get": {
+        "operationId": "getSearchResults",
+        "tags": ["search"],
+        "summary": "Get search results",
+        "parameters": [
+          { "name": "search_id", "in": "path", "required": true, "schema": { "type": "integer" } }
+        ],
+        "responses": { "200": { "description": "Results" } }
+      }
+    },
+    "/tags": {
+      "get": {
+        "operationId": "getPopularTags",
+        "tags": ["tags"],
+        "summary": "Popular tags",
+        "parameters": [],
+        "responses": { "200": { "description": "Tags" } }
+      }
+    },
+    "/tags/list": {
+      "get": {
+        "operationId": "getAllTags",
+        "tags": ["tags"],
+        "summary": "All tags",
+        "parameters": [
+          { "name": "page", "in": "query", "schema": { "type": "integer" } }
+        ],
+        "responses": { "200": { "description": "Tags" } }
+      }
+    },
+    "/tags/{tag_id}": {
+      "get": {
+        "operationId": "getTag",
+        "tags": ["tags"],
+        "summary": "Get tagged content",
+        "parameters": [
+          { "name": "tag_id", "in": "path", "required": true, "schema": { "type": "integer" } },
+          { "name": "page", "in": "query", "schema": { "type": "integer" } }
+        ],
+        "responses": { "200": { "description": "Tagged content" } }
+      }
+    },
+    "/tags/find": {
+      "get": {
+        "operationId": "findTags",
+        "tags": ["tags"],
+        "summary": "Find tags by query",
+        "parameters": [
+          { "name": "tag", "in": "query", "required": true, "schema": { "type": "string" } }
+        ],
+        "responses": { "200": { "description": "Found tags" } }
+      }
+    },
+    "/chatbox": {
+      "get": {
+        "operationId": "getChatboxIndex",
+        "tags": ["chatbox"],
+        "summary": "Chatbox index",
+        "parameters": [],
+        "responses": { "200": { "description": "Chatbox" } }
+      }
+    },
+    "/chatbox/messages": {
+      "get": {
+        "operationId": "getChatboxMessages",
+        "tags": ["chatbox"],
+        "summary": "Get chatbox messages",
+        "parameters": [
+          { "name": "channel_id", "in": "query", "schema": { "type": "integer" } },
+          { "name": "before", "in": "query", "schema": { "type": "integer" } },
+          { "name": "after", "in": "query", "schema": { "type": "integer" } },
+          { "name": "limit", "in": "query", "schema": { "type": "integer" } }
+        ],
+        "responses": { "200": { "description": "Messages" } }
+      },
+      "post": {
+        "operationId": "postChatboxMessage",
+        "tags": ["chatbox"],
+        "summary": "Post chatbox message",
+        "parameters": [
+          { "name": "channel_id", "in": "query", "schema": { "type": "integer" } },
+          { "name": "message_body", "in": "query", "required": true, "schema": { "type": "string" } }
+        ],
+        "responses": { "200": { "description": "Posted message" } }
+      },
+      "put": {
+        "operationId": "editChatboxMessage",
+        "tags": ["chatbox"],
+        "summary": "Edit chatbox message",
+        "parameters": [
+          { "name": "message_id", "in": "query", "required": true, "schema": { "type": "integer" } },
+          { "name": "message_body", "in": "query", "required": true, "schema": { "type": "string" } }
+        ],
+        "responses": { "200": { "description": "Updated message" } }
+      },
+      "delete": {
+        "operationId": "deleteChatboxMessage",
+        "tags": ["chatbox"],
+        "summary": "Delete chatbox message",
+        "parameters": [
+          { "name": "message_id", "in": "query", "required": true, "schema": { "type": "integer" } }
+        ],
+        "responses": { "200": { "description": "Success" } }
+      }
+    },
+    "/chatbox/messages/leaderboard": {
+      "get": {
+        "operationId": "getChatboxLeaderboard",
+        "tags": ["chatbox"],
+        "summary": "Message leaderboard",
+        "parameters": [],
+        "responses": { "200": { "description": "Leaderboard" } }
+      }
+    },
+    "/chatbox/messages/online": {
+      "get": {
+        "operationId": "getChatboxOnline",
+        "tags": ["chatbox"],
+        "summary": "Online users",
+        "parameters": [],
+        "responses": { "200": { "description": "Online users" } }
+      }
+    },
+    "/chatbox/messages/report": {
+      "get": {
+        "operationId": "getChatboxReportReasons",
+        "tags": ["chatbox"],
+        "summary": "Report reasons",
+        "parameters": [],
+        "responses": { "200": { "description": "Report reasons" } }
+      },
+      "post": {
+        "operationId": "reportChatboxMessage",
+        "tags": ["chatbox"],
+        "summary": "Report chatbox message",
+        "parameters": [
+          { "name": "message_id", "in": "query", "required": true, "schema": { "type": "integer" } },
+          { "name": "message", "in": "query", "required": true, "schema": { "type": "string" } }
+        ],
+        "responses": { "200": { "description": "Success" } }
+      }
+    },
+    "/chatbox/ignore": {
+      "get": {
+        "operationId": "getChatboxIgnoreList",
+        "tags": ["chatbox"],
+        "summary": "Get ignore list",
+        "parameters": [],
+        "responses": { "200": { "description": "Ignore list" } }
+      },
+      "post": {
+        "operationId": "ignoreChatboxUser",
+        "tags": ["chatbox"],
+        "summary": "Ignore user",
+        "parameters": [
+          { "name": "user_id", "in": "query", "required": true, "schema": { "type": "integer" } }
+        ],
+        "responses": { "200": { "description": "Success" } }
+      },
+      "delete": {
+        "operationId": "unignoreChatboxUser",
+        "tags": ["chatbox"],
+        "summary": "Unignore user",
+        "parameters": [
+          { "name": "user_id", "in": "query", "required": true, "schema": { "type": "integer" } }
+        ],
+        "responses": { "200": { "description": "Success" } }
+      }
+    },
+    "/forms": {
+      "get": {
+        "operationId": "getForms",
+        "tags": ["forms"],
+        "summary": "List forms",
+        "parameters": [],
+        "responses": { "200": { "description": "Forms" } }
+      }
+    },
+    "/forms/save": {
+      "post": {
+        "operationId": "submitForm",
+        "tags": ["forms"],
+        "summary": "Submit form",
+        "parameters": [
+          { "name": "form_id", "in": "query", "required": true, "schema": { "type": "integer" } },
+          { "name": "fields", "in": "query", "required": true, "schema": { "type": "object" } }
+        ],
+        "responses": { "200": { "description": "Success" } }
+      }
+    },
+    "/batch": {
+      "post": {
+        "operationId": "batch",
+        "tags": ["batch"],
+        "summary": "Execute batch requests",
+        "parameters": [],
+        "responses": { "200": { "description": "Batch results" } }
+      }
+    }
+  }
+}
