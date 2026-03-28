@@ -6,7 +6,6 @@
 <p align="center">
   <a href="https://packagist.org/packages/lzteam/lzapi"><img src="https://img.shields.io/packagist/v/lzteam/lzapi.svg?style=flat-square" alt="Packagist Version"></a>
   <a href="https://packagist.org/packages/lzteam/lzapi"><img src="https://img.shields.io/packagist/php-v/lzteam/lzapi.svg?style=flat-square" alt="PHP Version"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg?style=flat-square" alt="License"></a>
   <a href="https://github.com/idarlingid/lzapi/actions"><img src="https://img.shields.io/github/actions/workflow/status/idarlingid/lzapi/ci.yml?style=flat-square&label=CI" alt="CI"></a>
 </p>
 
@@ -55,8 +54,6 @@
 - [Кодогенерация](#кодогенерация)
 - [Структура проекта](#структура-проекта)
 - [CI/CD](#cicd)
-- [Лицензия](#лицензия)
-
 ---
 
 ## Установка
@@ -630,8 +627,3 @@ lzapi/
 - `PACKAGIST_USERNAME`
 - `PACKAGIST_API_TOKEN`
 
----
-
-## Лицензия
-
-[MIT](LICENSE)

@@ -2,7 +2,7 @@
     "name": "lzteam/lzapi",
     "description": "PHP client library for Lolzteam Forum and Market API, auto-generated from OpenAPI schemas",
     "type": "library",
-    "license": "MIT",
+    "license": "proprietary",
     "minimum-stability": "stable",
     "prefer-stable": true,
     "require": {
